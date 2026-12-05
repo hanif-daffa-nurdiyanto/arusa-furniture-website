@@ -27,9 +27,9 @@ Operasi upload mengunci operasi workspace lain sementara request berjalan, menam
 
 ## Media lama
 
-Perubahan ini mengaktifkan **upload baru** ke object storage. Media lama yang sudah READY dengan driver LOCAL tetap berada pada `.data/cms`, dan tetap dapat dipilih di galeri. ID/revisi/release tidak diubah atau dipublikasikan ulang. Tidak ada file lokal yang dihapus atau migrasi data massal otomatis.
+Upload baru menggunakan object storage. Migrasi untuk media LOCAL lama kini tersedia melalui `media:migrate:s3` dan reader kompatibel S3. Media lama yang sudah READY dengan driver LOCAL tetap berada pada `.data/cms`, dan tetap dapat dipilih di galeri. ID/revisi/release tidak diubah atau dipublikasikan ulang. Tidak ada file lokal yang dihapus atau migrasi data massal otomatis.
 
-Sebelum deployment yang tidak membawa disk lokal, migrasi media lama perlu dikerjakan tersendiri. Schema menjaga metadata READY immutable; rute migrasi yang sesuai saat ini adalah membuat identity S3 baru dan mengubah usage pada draft/revisi induk sebelum publish. Mengubah `.env` atau rerun seed tidak memindahkan file lama.
+Untuk deployment tanpa disk lokal, jalankan migrasi dari komputer yang memiliki file: sumber disalin ke S3 dengan key yang sama dan diverifikasi SHA-256. Reader mencoba S3 hanya saat file LOCAL hilang dan driver upload S3 aktif. Identity/revisi/release tetap sama dan tidak perlu mengubah driver READY. Panduan lengkap dan langkah redeploy: [media-migration.md](media-migration.md).
 
 ## Validasi dan batasan
 

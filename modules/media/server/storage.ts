@@ -27,9 +27,17 @@ const putMediaBytes = async (driver: "LOCAL" | "S3", key: string, data: Buffer, 
   if (existing) throw new CmsError(409, "Media storage key already exists.");
   await client.send(new PutObjectCommand({ Bucket: bucket, Key: key, Body: data, ContentType: mime, IfNoneMatch: "*" }));
 };
+const readLocalMediaBytes = (key: string) => readFile(localPath(key));
 const readMediaBytes = async (driver: "LOCAL" | "S3", key: string) => {
   localPath(key);
-  if (driver === "LOCAL") return readFile(localPath(key));
+  if (driver === "LOCAL") {
+    try { return await readLocalMediaBytes(key); }
+    catch (error) {
+      // Verified migration copies use the same immutable key. Production clones
+      // have no development disk; preserve existing IDs/release URLs via S3.
+      if ((error as NodeJS.ErrnoException).code !== "ENOENT" || process.env.CMS_STORAGE_DRIVER !== "S3") throw error;
+    }
+  }
   const { client, bucket } = getObjectStorage();
   const result = await client.send(new GetObjectCommand({ Bucket: bucket, Key: key }));
   if (!result.Body) throw new CmsError(404, "Media unavailable.");
@@ -38,11 +46,14 @@ const readMediaBytes = async (driver: "LOCAL" | "S3", key: string) => {
 const mediaExists = async (driver: "LOCAL" | "S3", key: string, bytes: number) => {
   try {
     localPath(key);
-    if (driver === "LOCAL") return (await stat(localPath(key))).size === bytes;
+    if (driver === "LOCAL") {
+      try { return (await stat(localPath(key))).size === bytes; }
+      catch (error) { if ((error as NodeJS.ErrnoException).code !== "ENOENT" || process.env.CMS_STORAGE_DRIVER !== "S3") throw error; }
+    }
     const { client, bucket } = getObjectStorage();
     const size = (await client.send(new HeadObjectCommand({ Bucket: bucket, Key: key }))).ContentLength;
     return size === bytes;
   } catch { return false; }
 };
 
-export { storageDriver, putMediaBytes, readMediaBytes, mediaExists };
+export { storageDriver, putMediaBytes, readMediaBytes, readLocalMediaBytes, mediaExists };

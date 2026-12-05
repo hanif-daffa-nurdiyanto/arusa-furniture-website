@@ -160,7 +160,7 @@ Penyempurnaan UI: gaya palet/kartu dari `ref/` Intrio; ringkasan, Halaman utama,
 - [x] Form editor dan API tersedia untuk Site/Home/Product/Lookbook/Story, termasuk create, save draft, review dan archive.
 - [x] Query/mutation memakai session/membership; mutation memeriksa Origin, schema ketat, CAS dan transaksi seal.
 - [x] HOME menyediakan kontrol urutan/visibilitas sembilan section dan validasi navigasi pada preview/publish.
-- [x] Upload/picker image dan MP4 tersedia; signature, decode/metadata, batas ukuran, alt/decorative dan crop divalidasi. Upload baru memakai S3 terkonfigurasi; roundtrip bucket nyata lulus. Media lama lokal dipertahankan. Pemilih media memakai thumbnail, pencarian dan upload langsung.
+- [x] Upload/picker image dan MP4 tersedia; signature, decode/metadata, batas ukuran, alt/decorative dan crop divalidasi. Upload baru memakai S3 terkonfigurasi; roundtrip bucket nyata lulus. 39 media lama sudah disalin ke S3 dengan key/checksum yang sama; sumber lokal dipertahankan dan reader kompatibel memerlukan redeploy. Pemilih media memakai thumbnail, pencarian dan upload langsung.
 - [x] Form menyediakan status save/upload, issue field, konflik versi dan proteksi perubahan yang belum disimpan.
 - [x] Saved-content preview, publish atomik dan restore version tersedia; archive memakai konfirmasi dan guard in-use.
 - [x] Import idempotent menghasilkan 39 media dan 21 dokumen unreviewed; reimport mempertahankan edit dan tidak memublikasikan.

@@ -18,7 +18,10 @@
     "test:cms:http": "node --conditions=react-server --import tsx scripts/check-cms-http.ts",
     "test:content:public": "node --conditions=react-server --import tsx scripts/check-public-content.ts",
     "test:home:content": "node --conditions=react-server --import tsx scripts/check-home-content.ts",
-    "storage:check": "node --conditions=react-server --import tsx scripts/check-object-storage.ts"
+    "storage:check": "node --conditions=react-server --import tsx scripts/check-object-storage.ts",
+    "media:migrate:s3": "node --conditions=react-server --import tsx scripts/migrate-local-media-to-s3.ts",
+    "media:verify:s3": "node --conditions=react-server --import tsx scripts/migrate-local-media-to-s3.ts --verify-only",
+    "test:media:migration": "node --conditions=react-server --import tsx scripts/check-migrated-media.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "3.1184.0",
