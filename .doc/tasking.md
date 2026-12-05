@@ -149,24 +149,24 @@ Panduan credential: [admin-login.md](admin-login.md). Model, protokol seal dan v
 
 # [AR-11] Custom CMS dan Pengelolaan Konten
 
-Status: implementasi editor/API, import draft, media lokal, content preview dan publish/restore tersedia. Uji service/HTTP lulus; review UI browser dan S3 production masih pending.
+Status: implementasi editor/API, import draft, object storage, galeri/upload langsung, content preview dan publish/restore tersedia. Uji service/HTTP dan S3 roundtrip lulus; review UI browser dan deployment production masih pending.
 
 Membangun antarmuka admin untuk mengelola konten yang disepakati di AR-09, termasuk media dan status publikasi.
 
-Penyempurnaan UI: gaya palet/kartu dari `ref/` Intrio; ringkasan, Halaman utama, Product, Story, Lookbook, Media, Pengaturan website, serta Preview & publish dipisahkan ke route masing-masing. Daftar Product/Story menyediakan pencarian/filter dan editor khusus. Pengaturan website memakai lima bagian terarah (Umum, Logo, Menu atas, Footer, SEO) serta pemilihan tujuan tautan berdasarkan nama section. Review visual browser masih pending.
+Penyempurnaan UI: gaya palet/kartu dari `ref/` Intrio; ringkasan, Halaman utama, Product, Story, Lookbook, Media, Pengaturan website, serta Preview & publish dipisahkan ke route masing-masing. Daftar Product/Story menyediakan pencarian/filter dan editor khusus. Pengaturan website memakai lima bagian terarah (Umum, Logo, Menu atas, Footer, SEO) serta pemilihan tujuan tautan berdasarkan nama section. Editor Halaman utama kini memakai tab per bagian, field teks/tombol yang diratakan, pilihan konten bernama/thumbnail dan tab Urutan & tampilan. Review visual browser masih pending.
 
 ## DOD
 
 - [x] Form editor dan API tersedia untuk Site/Home/Product/Lookbook/Story, termasuk create, save draft, review dan archive.
 - [x] Query/mutation memakai session/membership; mutation memeriksa Origin, schema ketat, CAS dan transaksi seal.
 - [x] HOME menyediakan kontrol urutan/visibilitas sembilan section dan validasi navigasi pada preview/publish.
-- [x] Upload/picker image dan MP4 tersedia; signature, decode/metadata, batas ukuran, alt/decorative dan crop divalidasi. S3 adapter tersedia tetapi belum diuji dengan credential production.
+- [x] Upload/picker image dan MP4 tersedia; signature, decode/metadata, batas ukuran, alt/decorative dan crop divalidasi. Upload baru memakai S3 terkonfigurasi; roundtrip bucket nyata lulus. Media lama lokal dipertahankan. Pemilih media memakai thumbnail, pencarian dan upload langsung.
 - [x] Form menyediakan status save/upload, issue field, konflik versi dan proteksi perubahan yang belum disimpan.
 - [x] Saved-content preview, publish atomik dan restore version tersedia; archive memakai konfirmasi dan guard in-use.
 - [x] Import idempotent menghasilkan 39 media dan 21 dokumen unreviewed; reimport mempertahankan edit dan tidak memublikasikan.
 - [ ] Review interaksi dan layout /admin di browser; browser otomatisasi belum tersedia.
 
-Panduan operasional dan batasan: [cms-editor.md](cms-editor.md). Website publik sudah membaca release CMS pada AR-13; sebelum publish pertama menampilkan coming soon.
+Panduan operasional dan batasan: [cms-editor.md](cms-editor.md). Website publik sudah membaca release CMS pada AR-13; sebelum publish pertama menampilkan landing bawaan dari aset/konten publik repository.
 
 # [AR-12] API Konten Publik
 
@@ -186,13 +186,13 @@ Panduan API, respons, cursor dan batasan: [public-content-api.md](public-content
 
 # [AR-13] Consume Data CMS pada Website
 
-Status: integrasi runtime, adapter, metadata dan uji SSR selesai. Review responsif/interaksi browser AR-08 serta alur publish nyata AR-14 masih pending. Belum ada release nyata; halaman publik menampilkan coming soon.
+Status: integrasi runtime, adapter, metadata dan uji SSR selesai. Review responsif/interaksi browser AR-08 serta alur publish nyata AR-14 masih pending. Belum ada release nyata; halaman publik menampilkan landing bawaan sesuai koreksi pengguna.
 
 Mengganti fixture slicing dengan data CMS melalui lapisan akses data, sambil mempertahankan tampilan yang sudah direview.
 
 ## DOD
 
-- [x] Komponen presentasi menerima data bertipe dari adapter/API; fixture tidak lagi menjadi sumber utama.
+- [x] Komponen presentasi menerima data bertipe; release CMS diprioritaskan, dengan landing starter publik saat belum ada release.
 - [x] Konten HOME, produk, lookbook dan stories yang termasuk scope berasal dari CMS.
 - [x] Loading, data kosong dan error ditangani sesuai kebutuhan setiap bagian.
 - [x] Perubahan yang dipublikasikan admin muncul sesuai kebijakan cache/revalidation.

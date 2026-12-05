@@ -4,12 +4,13 @@ import { ArrowIcon } from "@/shared/ui/arrow-icon";
 
 import Link from "next/link";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
-import type { Workspace, CmsDocument, Json } from "../types";
+import type { Workspace, CmsDocument, CmsMedia, Json } from "../types";
 import { cmsSections, sectionHref, type CmsSection } from "../navigation";
 import { CmsIcon } from "./cms-icon";
 import { ContentCollection } from "./content-collection";
 import { DocumentEditor } from "./document-editor";
 import { MediaLibrary } from "./media-library";
+import { MediaUploadProvider } from "./media-upload-context";
 import { PublishingPanel, type ContentPreview } from "./publishing-panel";
 import { WorkspaceOverview } from "./workspace-overview";
 
@@ -76,6 +77,19 @@ const CmsWorkspace = ({ section = "overview", adminName, accountActions }: { sec
     try { await operation(); } catch (cause) { setError(cause instanceof Error ? cause.message : "Operasi gagal. Silakan coba kembali."); }
     finally { setPending(false); }
   };
+  const uploadToLibrary = async (file: File, kind?: "IMAGE" | "VIDEO"): Promise<CmsMedia> => {
+    if (pending) throw new Error("Tunggu operasi yang sedang berjalan.");
+    setPending(true); setError(""); setMessage("");
+    try {
+      const response = await fetch("/api/admin/cms/media", { method: "POST", headers: { "Content-Type": file.type || "application/octet-stream", "x-file-name": encodeURIComponent(file.name), ...(kind ? { "x-media-kind": kind } : {}) }, body: file });
+      const data = await response.json().catch(() => ({ error: "Upload gagal. Silakan coba lagi." }));
+      if (!response.ok || !data.asset) throw new Error(data.error || "Media tidak dapat dimuat setelah upload.");
+      const asset = data.asset as CmsMedia;
+      setWorkspace((current) => current && ({ ...current, media: [asset, ...current.media.filter((item) => item.id !== asset.id)] }));
+      setMessage(kind ? "Media berhasil diupload dan dipilih. Simpan draft untuk menyimpan pemakaiannya pada konten." : "Media berhasil diupload ke pustaka. Pilih media ini di editor untuk memakainya pada konten.");
+      return asset;
+    } finally { setPending(false); }
+  };
   const selected = workspace?.documents.find((doc) => doc.id === selectedId);
   const selection = workspace && { siteRevisionId: workspace.documents.find((doc) => doc.kind === "SITE")?.draftRevisionId ?? "", homeRevisionId: workspace.documents.find((doc) => doc.kind === "HOME")?.draftRevisionId ?? "", expectedSiteVersion: workspace.site.version };
   const save = () => { void perform(async () => { await request(`/documents/${selectedId}`, "PUT", { payload, copyReviewed: reviewed, expectedVersion: editVersion }); await refresh(); setMessage("Draft berhasil disimpan. Versi website yang terbit belum berubah."); }); };
@@ -98,14 +112,14 @@ const CmsWorkspace = ({ section = "overview", adminName, accountActions }: { sec
           {error && <p role="alert" className="whitespace-pre-wrap rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-900">{error}</p>}
           {pending && <p role="status" className="text-sm text-cms-muted">Memproses…</p>}
           {!workspace && <div className="cms-panel p-10"><p role="status" className="text-cms-muted">{error ? "Konten belum tersedia." : "Memuat workspace…"}</p>{error && <button type="button" className="cms-button-secondary mt-4" onClick={() => window.location.reload()}>Muat ulang</button>}</div>}
-          {workspace && <fieldset disabled={pending} className="min-w-0 space-y-7 disabled:opacity-60">
+          {workspace && <MediaUploadProvider upload={uploadToLibrary} busy={pending}><fieldset disabled={pending} className="min-w-0 space-y-7 disabled:opacity-60">
             {creating && collection && <form className="cms-panel space-y-4 p-6" onSubmit={(event) => { event.preventDefault(); void perform(async () => { const created = await request("/documents", "POST", { kind, slug: newSlug }); await refresh(created.id); setMessage("Konten baru dibuat. Lengkapi detail dan simpan draft."); }); }}><div className="flex items-center justify-between"><h2 className="font-arusa-display text-2xl">{kind!.toLowerCase()} baru</h2><button type="button" className="text-sm underline" onClick={() => setCreating(false)}>Batal</button></div><label className="block space-y-2 text-sm"><span>Slug / alamat konten</span><input autoFocus value={newSlug} onChange={(event) => setNewSlug(event.target.value)} placeholder="contoh: native-light-chair" required pattern="[a-z0-9]+(-[a-z0-9]+)*" maxLength={120} className="cms-input" /></label><p className="text-xs text-cms-muted">Gunakan huruf kecil, angka, dan tanda hubung. Slug dipakai sebagai alamat tetap konten.</p><button type="submit" className="cms-button">Buat {kind!.toLowerCase()} <ArrowIcon /></button></form>}
             {section === "overview" && <WorkspaceOverview workspace={workspace} />}
             {collection && !selected && <ContentCollection documents={workspace.documents.filter((doc) => doc.kind === kind)} kind={kind!} onChoose={(doc) => { if (canLeave()) choose(doc, workspace); }} onCreate={() => setCreating(true)} />}
             {selected && payload !== null && <DocumentEditor document={selected} payload={payload} workspace={workspace} version={editVersion} reviewed={reviewed} dirty={dirty} onChange={(next) => { setPayload(next); setDirty(true); setReviewed(false); setPreview(null); }} onReview={(next) => { setReviewed(next); setDirty(true); setPreview(null); }} onSave={save} onBack={collection ? backToList : undefined} onArchive={() => { if (!window.confirm("Arsipkan konten ini? Referensi yang masih dipakai harus dihapus terlebih dahulu.")) return; void perform(async () => { await request(`/documents/${selected.id}`, "DELETE", { expectedVersion: editVersion }); await refresh(); setMessage("Konten berhasil diarsipkan."); }); }} />}
-            {section === "media" && <MediaLibrary media={workspace.media} onUpload={(file) => { void perform(async () => { const response = await fetch("/api/admin/cms/media", { method: "POST", headers: { "Content-Type": file.type || "application/octet-stream", "x-file-name": encodeURIComponent(file.name) }, body: file }); const data = await response.json(); if (!response.ok) throw new Error(data.error); await refresh(undefined, true); setMessage("Media terverifikasi dan siap dipilih di editor konten."); }); }} onArchive={(id) => { if (!window.confirm("Arsipkan media yang tidak terpakai? Media yang dirujuk oleh revisi akan tetap dilindungi.")) return; void perform(async () => { await request(`/media/${id}`, "DELETE"); await refresh(undefined, true); setMessage("Media berhasil diarsipkan."); }); }} />}
+            {section === "media" && <MediaLibrary media={workspace.media} driver={workspace.storage.driver} onUpload={(file) => { void uploadToLibrary(file).catch((cause) => setError(cause instanceof Error ? cause.message : "Upload gagal.")); }} onArchive={(id) => { if (!window.confirm("Arsipkan media yang tidak terpakai? Media yang dirujuk oleh revisi akan tetap dilindungi.")) return; void perform(async () => { await request(`/media/${id}`, "DELETE"); await refresh(undefined, true); setMessage("Media berhasil diarsipkan."); }); }} />}
             {section === "publish" && selection && <PublishingPanel workspace={workspace} preview={preview} onPreview={() => { void perform(async () => { setPreview(null); setPreview(await request("/preview", "POST", selection)); setMessage("Preview draft tersimpan siap diperiksa."); }); }} onPublish={() => { if (!preview || !window.confirm("Terbitkan versi konten yang sudah diperiksa ini?")) return; void perform(async () => { await request("/publish", "POST", preview.selection); await refresh(undefined, true); setPreview(null); setMessage("Versi konten diterbitkan. Muat ulang website untuk melihat versi terbaru."); }); }} onRestore={(releaseId) => { if (!window.confirm("Pulihkan versi konten ini? Draft yang ada akan tetap disimpan.")) return; void perform(async () => { await request("/rollback", "POST", { releaseId, expectedSiteVersion: workspace.site.version }); await refresh(undefined, true); setPreview(null); setMessage("Versi konten berhasil dipulihkan."); }); }} />}
-          </fieldset>}
+          </fieldset></MediaUploadProvider>}
           <footer className="border-t border-cms-line pt-6 text-xs text-cms-muted">Arusa content studio <span className="mx-2">·</span> Thoughtfully arranged.</footer>
         </main>
       </div>

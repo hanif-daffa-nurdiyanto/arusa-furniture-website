@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import "server-only";
 import { z } from "zod";
 import { getDatabase } from "@/shared/server/database";
+import { storageDriver } from "@/modules/media/server/storage";
 import type { Prisma } from "@/shared/generated/prisma/client";
 import { createDocumentSchema } from "@/modules/content";
 import { validateRelations } from "@/modules/content/server/relations";
@@ -34,7 +35,7 @@ const listWorkspace = async (headers: Headers) => {
     database.site.findUniqueOrThrow({ where: { id: "arusa" } }),
     database.contentRelease.findMany({ orderBy: { version: "desc" }, take: 20, select: { id: true, version: true, createdAt: true } }),
   ]);
-  return { documents, media, site, releases };
+  return { documents, media, site, releases, storage: { driver: storageDriver() } };
 };
 const createDocument = async (headers: Headers, input: unknown) => {
   const admin = await requireCmsAdmin(headers, true); const data = createDocumentSchema.parse(input);

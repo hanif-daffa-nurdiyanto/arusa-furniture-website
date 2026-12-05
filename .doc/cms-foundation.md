@@ -1,6 +1,6 @@
 # AR-10 — Fondasi database CMS
 
-Status: schema, migration PostgreSQL dan validator draft tersedia. Login utama tetap menggunakan mekanisme yang dijelaskan di [admin-login.md](admin-login.md). Editor, media dan content preview/publish service kini tersedia pada AR-11, lihat [cms-editor.md](cms-editor.md). API konten publik AR-12 dan konsumsi release pada HOME AR-13 sudah tersedia; sebelum publish pertama HOME menampilkan coming soon.
+Status: schema, migration PostgreSQL dan validator draft tersedia. Login utama tetap menggunakan mekanisme yang dijelaskan di [admin-login.md](admin-login.md). Editor, media dan content preview/publish service kini tersedia pada AR-11, lihat [cms-editor.md](cms-editor.md). API konten publik AR-12 dan konsumsi release pada HOME AR-13 sudah tersedia; sebelum publish pertama HOME menampilkan landing starter dari konten publik repository.
 
 ## Model yang tersedia
 

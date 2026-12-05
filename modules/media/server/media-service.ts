@@ -6,7 +6,7 @@ import { CmsError, requireCmsAdmin } from "@/modules/cms/server/access";
 import { inspectMedia } from "./inspect";
 import { storageDriver, putMediaBytes, readMediaBytes } from "./storage";
 
-const storeMedia = async (actorId: string, bytes: Buffer, label: string, legacyKey?: string, trustedSvg = false) => {
+const storeMedia = async (actorId: string, bytes: Buffer, label: string, legacyKey?: string, trustedSvg = false, expectedKind?: "IMAGE" | "VIDEO") => {
   const database = getDatabase();
   if (legacyKey) {
     const existing = await database.mediaAsset.findUnique({ where: { legacyKey } });
@@ -17,6 +17,7 @@ const storeMedia = async (actorId: string, bytes: Buffer, label: string, legacyK
     }
   }
   const metadata = await inspectMedia(bytes, trustedSvg);
+  if (expectedKind && metadata.kind !== expectedKind) throw new CmsError(422, expectedKind === "IMAGE" ? "Choose a valid image for this field." : "Choose an MP4 video for this field.");
   const id = randomUUID(); const driver = storageDriver(); const key = `media/${id}.${metadata.ext}`;
   const asset = await database.mediaAsset.create({ data: { id, label: label.slice(0, 160) || "Untitled media", kind: metadata.kind, driver, status: "UPLOADING", legacyKey, createdById: actorId } });
   try {
@@ -35,14 +36,15 @@ const storeMedia = async (actorId: string, bytes: Buffer, label: string, legacyK
 };
 const uploadMedia = async (request: Request) => {
   const admin = await requireCmsAdmin(request.headers, true);
+  const expectedKind = z.enum(["IMAGE", "VIDEO"]).optional().parse(request.headers.get("x-media-kind") ?? undefined);
   const reader = request.body?.getReader(); if (!reader) throw new CmsError(400, "Choose a file.");
   const chunks: Uint8Array[] = []; let size = 0;
   try { while (true) { const item = await reader.read(); if (item.done) break; size += item.value.byteLength; if (size > 50 * 1024 * 1024) { await reader.cancel(); throw new CmsError(413, "File exceeds 50 MiB."); } chunks.push(item.value); } }
   finally { reader.releaseLock(); }
   let label = "Uploaded media";
   try { label = decodeURIComponent(request.headers.get("x-file-name") ?? label).slice(0, 160); } catch { /* A display label never controls storage paths. */ }
-  const asset = await storeMedia(admin.id, Buffer.concat(chunks), label);
-  return { id: asset.id };
+  const asset = await storeMedia(admin.id, Buffer.concat(chunks), label, undefined, false, expectedKind);
+  return { id: asset.id, asset: { id: asset.id, label: asset.label, kind: asset.kind, mimeType: asset.mimeType, width: asset.width, height: asset.height } };
 };
 const serveMedia = async (request: Request, id: string) => {
   z.uuid().parse(id); const database = getDatabase();

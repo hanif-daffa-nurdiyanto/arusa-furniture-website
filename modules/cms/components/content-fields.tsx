@@ -2,7 +2,7 @@
 
 import { ArrowIcon } from "@/shared/ui/arrow-icon";
 
-import Image from "next/image";
+import { MediaPicker } from "./media-picker";
 import { useId } from "react";
 import type { CmsDocument, CmsMedia, Json } from "../types";
 
@@ -67,14 +67,10 @@ const ContentFields = ({ value, onChange, label, documents, media, path = "conte
     }
     if ("mediaId" in record) {
       const image = "decorative" in record;
-      const choices = media.filter((item) => item.kind === (image ? "IMAGE" : "VIDEO"));
-      const selected = media.find((item) => item.id === record.mediaId);
       return (
         <fieldset className="min-w-0 space-y-4 rounded-arusa-button border border-arusa-oyster p-2 sm:p-4">
           <legend className="px-2 text-arusa-label uppercase">{labelOf(label)}</legend>
-          <label className="block space-y-2"><span>Pilih {image ? "gambar" : "video"}</span><select value={String(record.mediaId)} className={inputClass} onChange={(event) => set("mediaId", event.target.value)}><option value="">Pilih media</option>{choices.map((asset) => <option key={asset.id} value={asset.id}>{asset.label}</option>)}</select></label>
-          {selected && image && <Image src={`/api/media/${selected.id}`} alt="Preview media terpilih" width={240} height={160} unoptimized className={`h-40 w-auto max-w-full object-contain ${selected.mimeType === "image/svg+xml" ? "rounded-lg bg-cms-ink p-3" : ""}`} />}
-          {selected && !image && <video src={`/api/media/${selected.id}`} controls preload="metadata" className="max-h-48 max-w-full" />}
+          <MediaPicker media={media} kind={image ? "IMAGE" : "VIDEO"} selectedId={String(record.mediaId)} onSelect={(asset) => { const next: Record<string, Json> = { ...record, mediaId: asset.id }; if (record.mediaId !== asset.id) delete next.crop; onChange(next); }} />
           {Object.entries(record).filter(([key]) => key !== "mediaId" && !(key === "alt" && record.decorative === true)).map(([key, child]) => <ContentFields key={key} {...shared} value={child} label={key} path={`${path}.${key}`} onChange={(next) => key === "decorative" && next === true ? onChange({ ...record, decorative: true, alt: "" }) : set(key, next)} />)}
           {!image && !record.poster && <button type="button" className="underline" disabled={!media.some((asset) => asset.kind === "IMAGE")} onClick={() => { const mediaId = media.find((asset) => asset.kind === "IMAGE")!.id; const usage = { mediaId, alt: "", decorative: true }; set("poster", { desktop: usage, mobile: usage }); }}>Tambahkan poster video</button>}
           {!image && Boolean(record.poster) && <button type="button" className="underline" onClick={() => { const next = { ...record }; delete next.poster; onChange(next); }}>Hapus poster</button>}

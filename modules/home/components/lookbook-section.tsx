@@ -1,3 +1,4 @@
+import { MotionCard } from "./landing-motion";
 import { ContentImage } from "@/shared/ui/content-image";
 import type { ProductCardData } from "@/modules/catalog";
 import type { LookbookDto } from "@/modules/content";
@@ -40,7 +41,7 @@ const LookbookSection = ({ section, book, products, brand }: SectionProps<"lookb
       <div className="border-b border-arusa-oyster/40 px-4 py-6 text-center"><ArusaHeading size="small">Collection</ArusaHeading></div>
       {products.length === 0 && <p className="px-4 py-8 text-center">No pieces in this collection yet.</p>}
       <div className="grid grid-cols-2 gap-4 px-2 py-6 md:grid-cols-4 md:gap-x-7.5 md:gap-y-10 md:px-3.75">
-        {products.map((product) => <ProductCard key={product.id} product={product} anchorId={`${section.id}:product:${product.id}`} />)}
+        {products.map((product) => <MotionCard key={product.id}><ProductCard product={product} anchorId={`${section.id}:product:${product.id}`} /></MotionCard>)}
       </div>
       <div className="border-y border-arusa-oyster/40 py-6 text-center"><ContentAction action={section.data.cta} brand={brand} plain className={whiteLink} /></div>
     </div>

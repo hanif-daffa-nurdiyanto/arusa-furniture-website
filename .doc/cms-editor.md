@@ -1,13 +1,13 @@
 # AR-11 — Editor CMS dan media
 
-Workspace tersedia di `/admin` setelah login. Runtime Node harus ^22.12 atau >=24, mengikuti irisan dukungan dependency yang dipin. HOME publik sudah membaca release CMS melalui AR-13. Sebelum publikasi pertama, pengunjung melihat coming soon. API publik tersedia pada AR-12. Tidak ada konten yang otomatis dipublikasikan oleh import awal.
+Workspace tersedia di `/admin` setelah login. Runtime Node harus ^22.12 atau >=24, mengikuti irisan dukungan dependency yang dipin. HOME publik sudah membaca release CMS melalui AR-13. Sebelum publikasi pertama, pengunjung melihat landing bawaan Arusa dari konten publik repository. API publik tersedia pada AR-12. Tidak ada konten yang otomatis dipublikasikan oleh import awal.
 
 ## Pemakaian editor
 
 1. Buka `/admin` untuk ringkasan. Navigasi admin terpisah per tugas: `/admin/home` (Halaman utama), `/admin/products` (Product), `/admin/stories` (Story), `/admin/lookbooks`, `/admin/media`, `/admin/site` (Pengaturan website), dan `/admin/publish`. Pada layar kecil, menu dapat digeser horizontal.
 2. Pada Product/Story/Lookbook, cari atau filter status pemeriksaan draft, lalu klik kartu untuk membuka editor. Tombol **Tambah** membuat konten sesuai jenis halaman; tidak perlu memilih jenis dari daftar campuran.
-3. Edit field teks, harga, gambar, alt, crop, CTA atau relasi melalui form; editor tidak memerlukan raw JSON.
-4. Pada HOME, buka section yang ingin diubah. Tombol naik/turun mengubah urutan, checkbox mengubah visibilitas. Jenis section tetap mengikuti sembilan blok desain.
+3. Edit field teks, harga, gambar, alt, crop, CTA atau relasi melalui form. Field gambar/video menyediakan upload langsung dan **Pilih dari pustaka** berupa galeri thumbnail dengan pencarian; bukan dropdown nama file. Upload otomatis memilih file baru, menambahkan ke pustaka sesi ini dan mempertahankan edit teks yang belum disimpan. Simpan draft untuk menyimpan pemakaiannya.
+4. Pada Halaman utama, pilih tab Hero, Tentang Arusa, Product pilihan, Sorotan product, Inspirasi ruang, Lookbook, Detail desain, Story, atau Newsletter. Tab Urutan & tampilan mengatur urutan/visibilitas; Hero tetap menjadi pembuka. Tombol Simpan semua tab menyimpan seluruh perubahan sebagai satu draft.
 5. Pilih revisi tersimpan untuk relasi produk/story/lookbook. Relasi memin revisi tersebut; perubahan child tidak mengubah parent secara diam-diam. Pilihan menandai revisi lama atau konten yang belum direview.
 6. Perubahan isi membatalkan checkbox review lokal. Setelah memeriksa copy, gambar dan harga, tandai review lalu **Simpan draft**.
 7. Save memakai expectedVersion dan row lock. Versi stale memberi 409; form yang belum berhasil disimpan tetap berada di editor.
@@ -18,6 +18,18 @@ Kartu menunjukkan **Perlu diperiksa / Sudah diperiksa** untuk draft, bukan statu
 Arah visual mengadaptasi palet lokal `ref/` Intrio: paper #f0ebe5, dark #34241c, accent #805231, kartu bergambar serta pemisahan koleksi seperti Project/Blog. Folder referensi yang tersedia berisi website publik, bukan dashboard; struktur admin merupakan adaptasi untuk kebutuhan CMS. Font Arusa tetap menggunakan fallback yang sudah disepakati.
 
 Archive memerlukan konfirmasi. Dokumen yang masih dirujuk draft aktif atau situs published ditolak; Site/Home tidak dapat diarsipkan. Penghapusan fisik tidak disediakan pada MVP.
+
+## Editor landing page
+
+`/admin/home` memakai tab per bagian, bukan form JSON bertingkat. Satu panel aktif menampilkan teks/tombol di satu kolom dan media/pilihan konten di kolom lainnya pada desktop. Field ID, type, data dan schemaVersion tidak ditampilkan atau diubah. Perpindahan tab hanya mengganti panel; seluruh perubahan tetap berada pada draft editor yang sama.
+
+- Judul diedit sebagai satu teks. Kata miring yang masih cocok dipertahankan; pengaturan segmen huruf miring tersedia sebagai opsi tambahan.
+- Tombol memakai label dan pilihan tujuan berdasarkan nama bagian, HTTPS, atau cerita brand. Tujuan yang tersembunyi diberi petunjuk sebelum publish.
+- Product/Story/Lookbook dipilih berdasarkan nama, dengan thumbnail untuk versi current. Jika yang dipilih revisi lama, thumbnail current tidak dipakai seolah-olah menggambarkan revisi lama; pengguna melihat peringatan dan memilih pembaruan secara eksplisit. Pilihan tetap memin revisi tersimpan.
+- Gambar tetap memakai upload langsung/galeri. Varian ponsel dilipat dan dapat disamakan dengan desktop. Slot collage/detail menampilkan posisi dalam bahasa sederhana dan thumbnail ringkas.
+- Tab Urutan & tampilan memiliki kontrol naik/turun dan tampil/sembunyikan. Hero tidak dapat disembunyikan/dilewati; referensi menu/tombol ke bagian tersembunyi tetap harus diperbaiki sebelum publish.
+
+**Simpan semua tab** menyimpan satu draft HOME melalui version CAS yang sudah ada; tidak autosave atau publish. Pemeriksaan konten berlaku untuk seluruh landing. Newsletter tetap demo sesuai kontrak v1. Interaksi tab keyboard memakai Left/Right/Home/End dan satu panel terkait; review browser masih pending.
 
 ## Pengaturan website
 
@@ -51,24 +63,25 @@ Import memakai admin utama aktif, memvalidasi file sumber dan menyimpan salinan 
 
 ### Storage
 
-Development default:
-
-```dotenv
-CMS_STORAGE_DRIVER="LOCAL"
-CMS_STORAGE_DIR=".data/cms"
-```
-
-Folder `.data` diabaikan Git. Production menolak LOCAL dan menggunakan S3-compatible adapter:
+Konfigurasi aktif pada `.env.local` memakai `CMS_STORAGE_DRIVER="S3"` dan key `S3_*` milik pengguna. Upload baru disimpan ke object storage. `.env.local` tetap diabaikan Git dan mode 0600; tidak ada key yang ditampilkan ke client/log.
 
 ```dotenv
 CMS_STORAGE_DRIVER="S3"
-CMS_S3_REGION="..."
-CMS_S3_BUCKET="..."
-CMS_S3_ENDPOINT="..."
-CMS_S3_FORCE_PATH_STYLE="false"
+S3_REGION="..."
+S3_BUCKET="..."
+S3_ENDPOINT="https://..."
+S3_ACCESS_KEY_ID="..."
+S3_SECRET_ACCESS_KEY="..."
+# Opsional: S3_SESSION_TOKEN, S3_FORCE_PATH_STYLE
 ```
 
-Credential mengikuti AWS SDK credential chain (environment AWS_ACCESS_KEY_ID/AWS_SECRET_ACCESS_KEY/AWS_SESSION_TOKEN atau runtime role); jangan memakai NEXT_PUBLIC. Endpoint dapat dikosongkan untuk AWS S3. Bucket harus private. Provider, IAM/bucket configuration dan pengujian S3 nyata tetap dilakukan pada environment deployment; sesi ini hanya menguji storage lokal. Record media LOCAL yang sudah READY bersifat immutable: pemindahan ke S3 memerlukan media identity baru dan pembaruan usage, bukan mengganti driver pada record lama. Import idempotent tidak melakukan migrasi storage otomatis.
+`S3_*` diprioritaskan; nama lama CMS_S3_REGION/BUCKET/ENDPOINT/FORCE_PATH_STYLE tetap kompatibel. Jika pasangan S3 key tidak diberikan, SDK menggunakan AWS_ACCESS_KEY_ID/AWS_SECRET_ACCESS_KEY/AWS_SESSION_TOKEN atau runtime role. Pasangan S3 key setengah lengkap ditolak. Endpoint kosong memakai AWS; custom endpoint default force-path-style=true. HTTP hanya boleh untuk endpoint localhost non-production. Jangan memakai NEXT_PUBLIC untuk credential.
+
+Untuk development tanpa bucket tetap dapat memilih `CMS_STORAGE_DRIVER="LOCAL"` dan `CMS_STORAGE_DIR=".data/cms"`. Production menolak LOCAL untuk upload baru. **Media LOCAL yang sudah READY tetap memakai file lokalnya** agar ID/revisi/release lama tidak berubah. Penggantian driver tidak memigrasikan 39 aset lama; jangan menghapus `.data/cms` sebelum migrasi tersendiri. Import idempotent mempertahankan media yang ada. Pemindahan dalam model immutable saat ini memerlukan identity media baru dan pembaruan pemakaian, bukan update driver pada record READY.
+
+Uji S3 nyata lulus Put/Head/Get, SHA-256 roundtrip, pengaman key yang sudah ada dan penghapusan probe sementara. Endpoint terkonfigurasi tidak menolak percobaan conditional overwrite melalui SDK; adapter menambahkan Head check sebelum Put dan tetap mengirim If-None-Match. UUID media terlebih dahulu dicadangkan oleh row database, sehingga writer aplikasi tidak berbagi key. Head check sendiri tidak dianggap conditional-write atomik untuk writer eksternal. Bucket/IAM/lifecycle deployment tetap tanggung jawab konfigurasi produksi; pengujian tidak mengubah policy bucket.
+
+Panduan lebih lanjut: [object-storage.md](object-storage.md).
 
 Worker video disertakan lewat outputFileTracingIncludes untuk route upload. Deployment standalone tetap perlu verifikasi packaging/storage/secret pada AR-14. Tidak membuat bucket/akun cloud dalam task ini.
 
@@ -119,4 +132,4 @@ bun run test:cms:http
 
 Ketiga script dibatasi ke development lokal. Uji service menggunakan transaksi rollback; HTTP menguji guard, media private/range, input upload invalid, save invalid/stale, archive in-use, preview fixture nyata dan penolakan publish unreviewed. Tidak mengedit konten pengguna atau memublikasikan fixture saat uji HTTP. Sesi HTTP milik script di-logout setelah selesai.
 
-TypeScript/scoped lint lulus. Tidak menjalankan full build atau merestart server pengguna. Browser otomatisasi tidak tersedia (inventory kosong), sehingga interaksi form, confirmation, fokus dan tampilan responsif tetap memerlukan review manual di /admin. S3 dan deployment production belum diuji langsung.
+TypeScript/scoped lint lulus. Tidak menjalankan full build atau merestart server pengguna. Browser otomatisasi tidak tersedia (inventory kosong), sehingga interaksi form, confirmation, fokus dan tampilan responsif tetap memerlukan review manual di /admin. S3 bucket terkonfigurasi sudah diuji roundtrip; deployment production dan interaksi picker browser masih perlu review.

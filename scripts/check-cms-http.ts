@@ -22,12 +22,13 @@ const check = async () => {
     phase = "workspace";
     const workspaceResponse = await call("/api/admin/cms"); assert.equal(workspaceResponse.status, 200);
     const workspace = await workspaceResponse.json(); assert.equal(workspaceResponse.headers.get("cache-control"), "no-store");
+    assert.equal(workspace.storage.driver, process.env.CMS_STORAGE_DRIVER ?? "LOCAL");
     assert.ok(workspace.documents.length >= 21); assert.ok(workspace.media.length >= 39); assert.ok(!JSON.stringify(workspace.media).includes("storageKey"));
     const image = workspace.media.find((item: { mimeType: string }) => item.mimeType === "image/png");
     phase = "private media";
     assert.equal((await call(`/api/media/${image.id}`, "GET", undefined, false)).status, 401);
     const privateMedia = await call(`/api/media/${image.id}`); assert.equal(privateMedia.status, 200); assert.equal(privateMedia.headers.get("content-type"), "image/png");
-    await privateMedia.arrayBuffer();
+    const privateBytes = await privateMedia.arrayBuffer();
     const range = await fetch(`${config.BETTER_AUTH_URL}/api/media/${image.id}`, { headers: { Cookie: cookie, Range: "bytes=0-15" } });
     assert.equal(range.status, 206); assert.equal((await range.arrayBuffer()).byteLength, 16);
     phase = "origin and upload guards";
@@ -36,6 +37,11 @@ const check = async () => {
       const invalid = await fetch(`${config.BETTER_AUTH_URL}/api/admin/cms/media`, { method: "POST", headers: { Origin: config.BETTER_AUTH_URL, Cookie: cookie, "Content-Type": "image/png" }, body });
       assert.equal(invalid.status, 422);
     }
+    phase = "field media kind";
+    const mediaCount = await database.mediaAsset.count();
+    const wrongKind = await fetch(`${config.BETTER_AUTH_URL}/api/admin/cms/media`, { method: "POST", headers: { Origin: config.BETTER_AUTH_URL, Cookie: cookie, "Content-Type": "image/png", "x-media-kind": "VIDEO" }, body: privateBytes });
+    assert.equal(wrongKind.status, 422);
+    assert.equal(await database.mediaAsset.count(), mediaCount);
     phase = "save validation";
     const product = workspace.documents.find((doc: { kind: string }) => doc.kind === "PRODUCT");
     const revisions = await database.contentRevision.count();
