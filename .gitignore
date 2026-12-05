@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Generated database client and shareable environment template
+/shared/generated/
+!.env.example
+
+# Private CMS development uploads
+/.data/

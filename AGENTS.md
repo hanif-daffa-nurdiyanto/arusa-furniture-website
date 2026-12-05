@@ -36,3 +36,39 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+
+## Project Structure
+
+- This project uses a modular structure. Organize code by feature or domain, with each module owning its related components, hooks, utilities, and types as needed.
+- Keep modules focused on a clear responsibility and expose explicit public interfaces between modules.
+- Place reusable code shared across multiple modules in shared directories, following the project's existing conventions.
+- Keep route files thin by composing feature modules, and preserve the modular structure when adding or changing functionality.
+- Use Tailwind CSS for styling and reuse shared design tokens and UI components.
+
+## Code Style
+
+- Prefer arrow functions over function declarations.
+- When a function or component returns an expression or JSX directly, omit the `return` keyword and use the parenthesized implicit-return form: `() => (...)`.
+- Declare components with `const ComponentName = ...`.
+- Keep named exports at the bottom of the file using `export { ComponentName }`.
+- Use `kebab-case` for file names.
+- Prefer logical operators such as `&&` for conditional rendering when there is no meaningful fallback value.
+- For numeric conditions, use explicit comparisons such as `count > 0 && <Component />` instead of relying on numeric truthiness such as `count && <Component />`.
+- Avoid ternary expressions that only return `null` or `undefined`, especially for boolean or comparison conditions such as `condition ? <Component /> : null`, `items.length > 0 ? <Component /> : null`, or `count > 0 ? <Component /> : undefined`; use `condition && <Component />` instead.
+- Use ternary expressions when both branches produce meaningful values.
+- Prefer early returns and guard clauses to reduce unnecessary nesting.
+
+## Figma Usage and Quota
+
+- Design reference: [Arusa](https://www.figma.com/design/DdFyUOqx3b1egzOnpdprsS/ARUSA?node-id=123-2391&p=f&t=b2wbUmwqSvpXVciR-0).
+- To conserve Figma MCP quota, view the reference directly in the browser without Figma MCP whenever visual inspection is sufficient for the current step, such as checking layout, overall appearance, or comparing the implementation with the design.
+- Use Figma MCP when detailed design data is needed, such as exact dimensions, spacing, typography, colors, component properties, layer structure, or asset extraction, or when browser inspection cannot provide the required information.
+- Keep Figma MCP requests focused on the relevant nodes and reuse previously retrieved design data whenever it is still valid to avoid redundant calls.
+
+## To avoid
+- Jangan melakukan hal yang tidak pasti dan menghabisakan token, beritahu saja indikasinya agar developer putuskan lebih lanjut
+- hindari testing, build, atau sesuatu berlebihan, sesuatu yang perlu waktu biarkan dijalankan developer dengan kamu memberi intruksi
+
+
+

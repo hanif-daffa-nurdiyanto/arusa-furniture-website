@@ -1,0 +1,32 @@
+/* Arusa FREE TEMPLATE: verified against nodes 123:2761, 123:2769,
+   123:2775, 123:3036, 123:3025 and 123:2802.
+   Font files are not bundled yet; the preview explicitly reports fallbacks. */
+@theme {
+  --font-arusa-display: "Reckless Neue", Georgia, "Times New Roman", serif;
+  --font-arusa-body: "Neue Montreal", Arial, Helvetica, sans-serif;
+  --color-arusa-stormy: #323334;
+  --color-arusa-oyster: #dfdedb;
+  --color-arusa-linen: #f8f4e7;
+  --color-arusa-white: #fcfdfd;
+  /* Solid fills of HOME highlight/lookbook backgrounds (123:2757/123:2755). */
+  --color-arusa-slate: #384353;
+  --radius-arusa-button: 0.5rem;
+  --text-arusa-h1: 6rem;
+  --text-arusa-h1--line-height: 0.9;
+  --text-arusa-h1--letter-spacing: -0.05em;
+  --text-arusa-h1--font-weight: 400;
+  --text-arusa-h2: 4.5rem;
+  --text-arusa-h2--line-height: 1;
+  --text-arusa-h2--letter-spacing: -0.05em;
+  --text-arusa-h2--font-weight: 400;
+  --text-arusa-h4: 2.25rem;
+  --text-arusa-h4--line-height: 2.625rem;
+  --text-arusa-h4--letter-spacing: -0.02em;
+  --text-arusa-h4--font-weight: 400;
+  --text-arusa-body: 0.9375rem;
+  --text-arusa-body--line-height: 1.1875rem;
+  --text-arusa-label: 0.75rem;
+  --text-arusa-label--line-height: 0.875rem;
+  --text-arusa-label--letter-spacing: 0.1em;
+  --text-arusa-label--font-weight: 400;
+}

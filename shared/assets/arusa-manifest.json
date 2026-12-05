@@ -1,0 +1,2998 @@
+{
+  "fileKey": "DdFyUOqx3b1egzOnpdprsS",
+  "frames": {
+    "desktop": {
+      "nodeId": "123:2752",
+      "width": 1440,
+      "height": 10783
+    },
+    "mobile": {
+      "nodeId": "123:3022",
+      "width": 375,
+      "height": 10993
+    }
+  },
+  "images": {
+    "f21bc980b94575cae70449ea0fc28f96287b77e5": {
+      "name": "intro-bottom-right",
+      "status": "available",
+      "src": "/arusa/images/intro-bottom-right.png",
+      "sourceNodeId": "123:2753",
+      "width": 1964,
+      "height": 1309,
+      "bytes": 2182141,
+      "provenance": "User-supplied original image, manually exported from Figma."
+    },
+    "bfe344aa782e0b0fb8d5b5e644a83d6f8bef0692": {
+      "name": "newsletter-background",
+      "status": "available",
+      "src": "/arusa/images/newsletter-background.png",
+      "sourceNodeId": "123:2754",
+      "width": 1964,
+      "height": 1309,
+      "bytes": 1791668
+    },
+    "8a41d5056753ce4d9e1ae1c3c7e2d150fc979a26": {
+      "name": "lifestyle-background",
+      "status": "available",
+      "src": "/arusa/images/lifestyle-background.png",
+      "sourceNodeId": "123:2756",
+      "width": 1964,
+      "height": 1309,
+      "bytes": 1096991
+    },
+    "2f541a8b886a568473620dc0b0cfce6d35af5349": {
+      "name": "native-light-chair-highlight",
+      "status": "available",
+      "src": "/arusa/images/native-light-chair-highlight.png",
+      "sourceNodeId": "123:2760",
+      "width": 1964,
+      "height": 1309,
+      "bytes": 2117247
+    },
+    "2a7c78bbce05b81531b29ffb824637f070d84e0c": {
+      "name": "intro-top-center",
+      "status": "available",
+      "src": "/arusa/images/intro-top-center.png",
+      "sourceNodeId": "123:2764",
+      "width": 1964,
+      "height": 1309,
+      "bytes": 1105631
+    },
+    "bf2ee56517372fd7760dddb238594404d5b5c391": {
+      "name": "intro-left-top",
+      "status": "available",
+      "src": "/arusa/images/intro-left-top.png",
+      "sourceNodeId": "123:2765",
+      "width": 1964,
+      "height": 1309,
+      "bytes": 1420840
+    },
+    "2b3965af0c9ee66b2765336c99396c0f01882eba": {
+      "name": "intro-left-bottom",
+      "status": "available",
+      "src": "/arusa/images/intro-left-bottom.png",
+      "sourceNodeId": "123:2766",
+      "width": 1964,
+      "height": 1309,
+      "bytes": 1865341
+    },
+    "bd42a9d6fed2d7ef0acd102c1fc7b435c9a057dc": {
+      "name": "intro-right-top",
+      "status": "available",
+      "src": "/arusa/images/intro-right-top.png",
+      "sourceNodeId": "123:2767",
+      "width": 1964,
+      "height": 1309,
+      "bytes": 3119455
+    },
+    "29d837e15ddb694e59342e5f1992dc5c98d2be9a": {
+      "name": "intro-right-middle",
+      "status": "available",
+      "src": "/arusa/images/intro-right-middle.png",
+      "sourceNodeId": "123:2768",
+      "width": 1964,
+      "height": 1309,
+      "bytes": 1306413
+    },
+    "2f99734b426f7da0b5ca4f4a3d5cc3fb5e506c6d": {
+      "name": "featured-native-iron-chair",
+      "status": "available",
+      "src": "/arusa/images/featured-native-iron-chair.png",
+      "sourceNodeId": "123:2781",
+      "width": 800,
+      "height": 800,
+      "bytes": 130156
+    },
+    "acc7cd08feaf862d1e79b27fdfc37f60492c793e": {
+      "name": "featured-century-dashe",
+      "status": "available",
+      "src": "/arusa/images/featured-century-dashe.png",
+      "sourceNodeId": "123:2786",
+      "width": 800,
+      "height": 800,
+      "bytes": 82660
+    },
+    "0a0b000a3f2ea4cef732169327f613a30f3ceeef": {
+      "name": "featured-native-light-chair",
+      "status": "available",
+      "src": "/arusa/images/featured-native-light-chair.png",
+      "sourceNodeId": "123:2791",
+      "width": 800,
+      "height": 800,
+      "bytes": 379339
+    },
+    "e2c097d0fd189682f92e238eaba29677cd230b9c": {
+      "name": "featured-paola-wood-lamp",
+      "status": "available",
+      "src": "/arusa/images/featured-paola-wood-lamp.png",
+      "sourceNodeId": "123:2796",
+      "width": 800,
+      "height": 800,
+      "bytes": 180831
+    },
+    "9cd57c0989ad624f208f126045e169ea38e6978f": {
+      "name": "lookbook-product-05",
+      "status": "available",
+      "src": "/arusa/images/lookbook-product-05.png",
+      "sourceNodeId": "123:2806",
+      "width": 960,
+      "height": 960,
+      "bytes": 111479
+    },
+    "9bd51e3f49323f17dc298e4cefb672b23a4fa98c": {
+      "name": "lookbook-product-06",
+      "status": "available",
+      "src": "/arusa/images/lookbook-product-06.png",
+      "sourceNodeId": "123:2811",
+      "width": 960,
+      "height": 960,
+      "bytes": 349352
+    },
+    "a3a47f093921237a6134dc693f589a342b1f74d1": {
+      "name": "lookbook-product-07",
+      "status": "available",
+      "src": "/arusa/images/lookbook-product-07.png",
+      "sourceNodeId": "123:2816",
+      "width": 864,
+      "height": 864,
+      "bytes": 246672
+    },
+    "3af656d94bffd263e489739db2efc3fa981651fd": {
+      "name": "lookbook-product-08",
+      "status": "available",
+      "src": "/arusa/images/lookbook-product-08.png",
+      "sourceNodeId": "123:2821",
+      "width": 864,
+      "height": 864,
+      "bytes": 146541
+    },
+    "7798e3d4ec94591cf6df226c7611f8ae7365343e": {
+      "name": "iglenix-vase",
+      "status": "available",
+      "src": "/arusa/images/iglenix-vase.png",
+      "sourceNodeId": "123:2841",
+      "width": 960,
+      "height": 960,
+      "bytes": 499769
+    },
+    "22aedbe9262bfacd6ab8ab04deeab44872dc004b": {
+      "name": "atajux-lamp",
+      "status": "available",
+      "src": "/arusa/images/atajux-lamp.png",
+      "sourceNodeId": "123:2847",
+      "width": 960,
+      "height": 960,
+      "bytes": 89808
+    },
+    "1657a1560e7c50f40523dd620f79153a057be865": {
+      "name": "lookbook-main",
+      "status": "available",
+      "src": "/arusa/images/lookbook-main.png",
+      "sourceNodeId": "123:2863",
+      "width": 864,
+      "height": 864,
+      "bytes": 353055,
+      "provenance": "User-supplied original image, manually exported from Figma."
+    },
+    "2f3fa8d33d56e5ba5e54482bd9357e1ee458cbd8": {
+      "name": "lookbook-product-01",
+      "status": "available",
+      "src": "/arusa/images/lookbook-product-01.png",
+      "sourceNodeId": "123:2880",
+      "width": 960,
+      "height": 960,
+      "bytes": 104712
+    },
+    "0e23bde82bcc2b3f2763b70054bcaa8a57c03217": {
+      "name": "lookbook-product-02",
+      "status": "available",
+      "src": "/arusa/images/lookbook-product-02.png",
+      "sourceNodeId": "123:2885",
+      "width": 800,
+      "height": 800,
+      "bytes": 334808
+    },
+    "956bfd4c368578bc920298ee42ed33b42c9e998d": {
+      "name": "lookbook-product-03",
+      "status": "available",
+      "src": "/arusa/images/lookbook-product-03.png",
+      "sourceNodeId": "123:2890",
+      "width": 800,
+      "height": 800,
+      "bytes": 110763
+    },
+    "aab2701bf90c77713be47342ac7708d90bbc63dd": {
+      "name": "details-panorama",
+      "status": "available",
+      "src": "/arusa/images/details-panorama.png",
+      "sourceNodeId": "123:2899",
+      "width": 2250,
+      "height": 1500,
+      "bytes": 1366319
+    },
+    "2af5c8b0bb0ee2d303976c5065006ad0983a492f": {
+      "name": "details-inset",
+      "status": "available",
+      "src": "/arusa/images/details-inset.png",
+      "sourceNodeId": "123:2910",
+      "width": 1000,
+      "height": 1500,
+      "bytes": 482051
+    },
+    "648baf471383a571c14403f86d6a285045ba5c4c": {
+      "name": "details-main",
+      "status": "available",
+      "src": "/arusa/images/details-main.png",
+      "sourceNodeId": "123:2911",
+      "width": 2250,
+      "height": 1500,
+      "bytes": 2271275
+    },
+    "6dbcb7d27c1e191b8d449f0d44e5bda683f45acf": {
+      "name": "details-secondary-top",
+      "status": "available",
+      "src": "/arusa/images/details-secondary-top.png",
+      "sourceNodeId": "123:2912",
+      "width": 1000,
+      "height": 1500,
+      "bytes": 761277
+    },
+    "85ed1ecef04d66dbb8f934158ca1edbb16ae6dc8": {
+      "name": "details-secondary-bottom",
+      "status": "available",
+      "src": "/arusa/images/details-secondary-bottom.png",
+      "sourceNodeId": "123:2913",
+      "width": 4096,
+      "height": 2731,
+      "bytes": 15934991
+    },
+    "a1fc781505deb41db25865ba1fb6716819a46b47": {
+      "name": "reader-story-feature",
+      "status": "available",
+      "src": "/arusa/images/reader-story-feature.png",
+      "sourceNodeId": "123:2914",
+      "width": 1964,
+      "height": 1309,
+      "bytes": 1263798
+    },
+    "6390dba95ee95dabf250e9bee66a4edd11a1cbb1": {
+      "name": "reader-story-02",
+      "status": "available",
+      "src": "/arusa/images/reader-story-02.png",
+      "sourceNodeId": "123:2935",
+      "width": 1964,
+      "height": 1309,
+      "bytes": 760461,
+      "provenance": "User-supplied original image, manually exported from Figma."
+    },
+    "3863d6930cbb8a4ebb5378a00892415084b7ca04": {
+      "name": "reader-story-03",
+      "status": "available",
+      "src": "/arusa/images/reader-story-03.png",
+      "sourceNodeId": "123:2941",
+      "width": 1964,
+      "height": 1309,
+      "bytes": 2564603
+    },
+    "32add093e519a4bac0d1060d923c2187c9fb6e85": {
+      "name": "reader-story-mobile-feature",
+      "status": "available",
+      "src": "/arusa/images/reader-story-mobile-feature.png",
+      "sourceNodeId": "201:3043",
+      "width": 2254,
+      "height": 1500,
+      "bytes": 2567211
+    }
+  },
+  "vectors": [
+    {
+      "name": "menu-desktop",
+      "src": "/arusa/vectors/menu-desktop.svg",
+      "sourceNodeId": "201:2959",
+      "rootAttributes": {
+        "width": "27",
+        "height": "11",
+        "viewBox": "0 0 27 11"
+      },
+      "bytes": 387
+    },
+    {
+      "name": "logo-header-desktop",
+      "src": "/arusa/vectors/logo-header-desktop.svg",
+      "sourceNodeId": "201:2959",
+      "rootAttributes": {
+        "width": "117.252",
+        "height": "19",
+        "viewBox": "0 0 117.252 19"
+      },
+      "bytes": 4491
+    },
+    {
+      "name": "menu-mobile",
+      "src": "/arusa/vectors/menu-mobile.svg",
+      "sourceNodeId": "201:2938",
+      "rootAttributes": {
+        "width": "27",
+        "height": "11",
+        "viewBox": "0 0 27 11"
+      },
+      "bytes": 387
+    },
+    {
+      "name": "logo-header-mobile",
+      "src": "/arusa/vectors/logo-header-mobile.svg",
+      "sourceNodeId": "201:2938",
+      "rootAttributes": {
+        "width": "117.252",
+        "height": "19",
+        "viewBox": "0 0 117.252 19"
+      },
+      "bytes": 4491
+    },
+    {
+      "name": "logo-footer-desktop",
+      "src": "/arusa/vectors/logo-footer-desktop.svg",
+      "sourceNodeId": "201:3298",
+      "rootAttributes": {
+        "width": "1359",
+        "height": "220.218",
+        "viewBox": "0 0 1359 220.218"
+      },
+      "bytes": 4588
+    },
+    {
+      "name": "logo-footer-mobile",
+      "src": "/arusa/vectors/logo-footer-mobile.svg",
+      "sourceNodeId": "201:3158",
+      "rootAttributes": {
+        "width": "342.999",
+        "height": "55.5809",
+        "viewBox": "0 0 342.999 55.5809"
+      },
+      "bytes": 4563
+    }
+  ],
+  "slots": [
+    {
+      "nodeId": "123:2753",
+      "name": "Rectangle 542",
+      "viewport": "desktop",
+      "bounds": {
+        "x": 887,
+        "y": 1427,
+        "width": 355,
+        "height": 285
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.8301979303359985,
+              0,
+              0.08490102738142014
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "f21bc980b94575cae70449ea0fc28f96287b77e5"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:2754",
+      "name": "Rectangle 552",
+      "viewport": "desktop",
+      "bounds": {
+        "x": 59,
+        "y": 9368,
+        "width": 1325,
+        "height": 677
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0.7666102647781372,
+              0.1166948676109314
+            ]
+          ],
+          "imageHash": "bfe344aa782e0b0fb8d5b5e644a83d6f8bef0692"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:2756",
+      "name": "Rectangle 546",
+      "viewport": "desktop",
+      "bounds": {
+        "x": 0,
+        "y": 3068,
+        "width": 1440,
+        "height": 1081
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.8878405094146729,
+              0,
+              0.056079741567373276
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "8a41d5056753ce4d9e1ae1c3c7e2d150fc979a26"
+        }
+      ]
+    },
+    {
+      "nodeId": "188:2748",
+      "name": "Rectangle 1",
+      "viewport": "desktop",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 737
+      },
+      "paints": [
+        {
+          "type": "VIDEO",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": -0.29661017656326294,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "videoTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "videoHash": "eba887cc6ee57e64b6e52693058e4f126070b32a"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:2760",
+      "name": "Rectangle 556",
+      "viewport": "desktop",
+      "bounds": {
+        "x": 720,
+        "y": 2398,
+        "width": 720,
+        "height": 670
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.7162355184555054,
+              0,
+              0.14188224077224731
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "2f541a8b886a568473620dc0b0cfce6d35af5349"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:2764",
+      "name": "Rectangle 537",
+      "viewport": "desktop",
+      "bounds": {
+        "x": 537,
+        "y": 767,
+        "width": 332,
+        "height": 259
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.854351282119751,
+              0,
+              0.07282435148954391
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "2a7c78bbce05b81531b29ffb824637f070d84e0c"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:2765",
+      "name": "Rectangle 540",
+      "viewport": "desktop",
+      "bounds": {
+        "x": 38,
+        "y": 948,
+        "width": 231,
+        "height": 184
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.8367434740066528,
+              0,
+              0.08162827789783478
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "bf2ee56517372fd7760dddb238594404d5b5c391"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:2766",
+      "name": "Rectangle 541",
+      "viewport": "desktop",
+      "bounds": {
+        "x": 0,
+        "y": 1240,
+        "width": 413,
+        "height": 290
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.9491835832595825,
+              0,
+              0.02540821023285389
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "2b3965af0c9ee66b2765336c99396c0f01882eba"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:2767",
+      "name": "Rectangle 538",
+      "viewport": "desktop",
+      "bounds": {
+        "x": 1068,
+        "y": 999,
+        "width": 172,
+        "height": 132
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.8684657216072083,
+              0,
+              0.06576713919639587
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "bd42a9d6fed2d7ef0acd102c1fc7b435c9a057dc"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:2768",
+      "name": "Rectangle 539",
+      "viewport": "desktop",
+      "bounds": {
+        "x": 1240,
+        "y": 1188,
+        "width": 200,
+        "height": 210
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.6347590088844299,
+              0,
+              0.18262049555778503
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "29d837e15ddb694e59342e5f1992dc5c98d2be9a"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:2781",
+      "name": "Rectangle 543",
+      "viewport": "desktop",
+      "bounds": {
+        "x": 15,
+        "y": 1935,
+        "width": 330,
+        "height": 331
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.9969788789749146,
+              0,
+              0.0015105740167200565
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "2f99734b426f7da0b5ca4f4a3d5cc3fb5e506c6d"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:2786",
+      "name": "Rectangle 543",
+      "viewport": "desktop",
+      "bounds": {
+        "x": 375,
+        "y": 1935,
+        "width": 330,
+        "height": 331
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.9969788789749146,
+              0,
+              0.0015105740167200565
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "acc7cd08feaf862d1e79b27fdfc37f60492c793e"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:2791",
+      "name": "Rectangle 543",
+      "viewport": "desktop",
+      "bounds": {
+        "x": 735,
+        "y": 1935,
+        "width": 330,
+        "height": 331
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.9969788789749146,
+              0,
+              0.0015105740167200565
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "0a0b000a3f2ea4cef732169327f613a30f3ceeef"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:2796",
+      "name": "Rectangle 543",
+      "viewport": "desktop",
+      "bounds": {
+        "x": 1095,
+        "y": 1935,
+        "width": 330,
+        "height": 331
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.9969788789749146,
+              0,
+              0.0015105740167200565
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "e2c097d0fd189682f92e238eaba29677cd230b9c"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:2806",
+      "name": "Rectangle 543",
+      "viewport": "desktop",
+      "bounds": {
+        "x": 14,
+        "y": 5427,
+        "width": 330,
+        "height": 331
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.9969788789749146,
+              0,
+              0.0015105740167200565
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "9cd57c0989ad624f208f126045e169ea38e6978f"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:2811",
+      "name": "Rectangle 543",
+      "viewport": "desktop",
+      "bounds": {
+        "x": 374,
+        "y": 5427,
+        "width": 330,
+        "height": 331
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.9969788789749146,
+              0,
+              0.0015105740167200565
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "9bd51e3f49323f17dc298e4cefb672b23a4fa98c"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:2816",
+      "name": "Rectangle 543",
+      "viewport": "desktop",
+      "bounds": {
+        "x": 734,
+        "y": 5427,
+        "width": 330,
+        "height": 331
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.9969788789749146,
+              0,
+              0.0015105740167200565
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "a3a47f093921237a6134dc693f589a342b1f74d1"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:2821",
+      "name": "Rectangle 543",
+      "viewport": "desktop",
+      "bounds": {
+        "x": 1094,
+        "y": 5427,
+        "width": 330,
+        "height": 331
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.9969788789749146,
+              0,
+              0.0015105740167200565
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "3af656d94bffd263e489739db2efc3fa981651fd"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:2841",
+      "name": "Rectangle 543",
+      "viewport": "desktop",
+      "bounds": {
+        "x": 126,
+        "y": 3213,
+        "width": 251,
+        "height": 301
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.8338870406150818,
+              0,
+              0.0830564796924591
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "7798e3d4ec94591cf6df226c7611f8ae7365343e"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:2847",
+      "name": "Rectangle 543",
+      "viewport": "desktop",
+      "bounds": {
+        "x": 1093,
+        "y": 3631,
+        "width": 251,
+        "height": 301
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.8338870406150818,
+              0,
+              0.0830564796924591
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "22aedbe9262bfacd6ab8ab04deeab44872dc004b"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:2863",
+      "name": "Rectangle 543",
+      "viewport": "desktop",
+      "bounds": {
+        "x": 859,
+        "y": 4241,
+        "width": 542,
+        "height": 422
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0.7785977721214294,
+              0.11070110648870468
+            ]
+          ],
+          "imageHash": "1657a1560e7c50f40523dd620f79153a057be865"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:2880",
+      "name": "Rectangle 543",
+      "viewport": "desktop",
+      "bounds": {
+        "x": 15,
+        "y": 5032,
+        "width": 330,
+        "height": 331
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.9969788789749146,
+              0,
+              0.0015105740167200565
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "2f3fa8d33d56e5ba5e54482bd9357e1ee458cbd8"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:2885",
+      "name": "Rectangle 543",
+      "viewport": "desktop",
+      "bounds": {
+        "x": 375,
+        "y": 5032,
+        "width": 330,
+        "height": 331
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.9969788789749146,
+              0,
+              0.0015105740167200565
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "0e23bde82bcc2b3f2763b70054bcaa8a57c03217"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:2890",
+      "name": "Rectangle 543",
+      "viewport": "desktop",
+      "bounds": {
+        "x": 735,
+        "y": 5032,
+        "width": 330,
+        "height": 331
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.9969788789749146,
+              0,
+              0.0015105740167200565
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "956bfd4c368578bc920298ee42ed33b42c9e998d"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:2895",
+      "name": "Rectangle 543",
+      "viewport": "desktop",
+      "bounds": {
+        "x": 1095,
+        "y": 5032,
+        "width": 330,
+        "height": 331
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.9969788789749146,
+              0,
+              0.0015105740167200565
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "22aedbe9262bfacd6ab8ab04deeab44872dc004b"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:2899",
+      "name": "Screenshot 2022-09-06 at 20.04 3",
+      "viewport": "desktop",
+      "bounds": {
+        "x": 0,
+        "y": 7141,
+        "width": 1442,
+        "height": 665
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0.6917475461959839,
+              0.15412621200084686
+            ]
+          ],
+          "imageHash": "aab2701bf90c77713be47342ac7708d90bbc63dd"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:2910",
+      "name": "Rectangle 548",
+      "viewport": "desktop",
+      "bounds": {
+        "x": 525,
+        "y": 7196,
+        "width": 392,
+        "height": 502
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0.853741466999054,
+              0.07312925159931183
+            ]
+          ],
+          "imageHash": "2af5c8b0bb0ee2d303976c5065006ad0983a492f"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:2911",
+      "name": "Rectangle 549",
+      "viewport": "desktop",
+      "bounds": {
+        "x": 76,
+        "y": 6446,
+        "width": 972,
+        "height": 677
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.95716392993927,
+              0,
+              0.021418020129203796
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "648baf471383a571c14403f86d6a285045ba5c4c"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:2912",
+      "name": "Rectangle 550",
+      "viewport": "desktop",
+      "bounds": {
+        "x": 1077,
+        "y": 6446,
+        "width": 349,
+        "height": 260
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "CROP",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0.4966571033000946,
+              0.28308477997779846
+            ]
+          ],
+          "imageHash": "6dbcb7d27c1e191b8d449f0d44e5bda683f45acf"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:2913",
+      "name": "Rectangle 551",
+      "viewport": "desktop",
+      "bounds": {
+        "x": 1077,
+        "y": 6738,
+        "width": 349,
+        "height": 385
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "CROP",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.6044027805328369,
+              0,
+              0.2797253131866455
+            ],
+            [
+              0,
+              1,
+              -1.7763568394002505e-15
+            ]
+          ],
+          "imageHash": "85ed1ecef04d66dbb8f934158ca1edbb16ae6dc8"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:2914",
+      "name": "Rectangle 553",
+      "viewport": "desktop",
+      "bounds": {
+        "x": 767,
+        "y": 7929,
+        "width": 664,
+        "height": 561
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.7888662815093994,
+              0,
+              0.10556686669588089
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "a1fc781505deb41db25865ba1fb6716819a46b47"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:2929",
+      "name": "Rectangle 554",
+      "viewport": "desktop",
+      "bounds": {
+        "x": 15,
+        "y": 8602,
+        "width": 454,
+        "height": 383
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.7900512218475342,
+              0,
+              0.10497439652681351
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "29d837e15ddb694e59342e5f1992dc5c98d2be9a"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:2935",
+      "name": "Rectangle 554",
+      "viewport": "desktop",
+      "bounds": {
+        "x": 493,
+        "y": 8602,
+        "width": 454,
+        "height": 383
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.7900512218475342,
+              0,
+              0.10497439652681351
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "6390dba95ee95dabf250e9bee66a4edd11a1cbb1"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:2941",
+      "name": "Rectangle 554",
+      "viewport": "desktop",
+      "bounds": {
+        "x": 971,
+        "y": 8602,
+        "width": 454,
+        "height": 383
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.7900512218475342,
+              0,
+              0.10497439652681351
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "3863d6930cbb8a4ebb5378a00892415084b7ca04"
+        }
+      ]
+    },
+    {
+      "nodeId": "188:2749",
+      "name": "Rectangle 1",
+      "viewport": "mobile",
+      "bounds": {
+        "x": -566,
+        "y": 0,
+        "width": 1440,
+        "height": 701
+      },
+      "paints": [
+        {
+          "type": "VIDEO",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": -0.26271185278892517,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "videoTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "videoHash": "eba887cc6ee57e64b6e52693058e4f126070b32a"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:3028",
+      "name": "Rectangle 537",
+      "viewport": "mobile",
+      "bounds": {
+        "x": 32,
+        "y": 742,
+        "width": 147,
+        "height": 114
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.8594302535057068,
+              0,
+              0.07028486579656601
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "2a7c78bbce05b81531b29ffb824637f070d84e0c"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:3029",
+      "name": "Rectangle 540",
+      "viewport": "mobile",
+      "bounds": {
+        "x": -65,
+        "y": 939,
+        "width": 102,
+        "height": 81
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.8392924666404724,
+              0,
+              0.08035377413034439
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "bf2ee56517372fd7760dddb238594404d5b5c391"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:3030",
+      "name": "Rectangle 541",
+      "viewport": "mobile",
+      "bounds": {
+        "x": -130,
+        "y": 1208,
+        "width": 182,
+        "height": 128
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.947675347328186,
+              0,
+              0.02616232819855213
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "2b3965af0c9ee66b2765336c99396c0f01882eba"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:3031",
+      "name": "Rectangle 542",
+      "viewport": "mobile",
+      "bounds": {
+        "x": 252,
+        "y": 1272,
+        "width": 156,
+        "height": 126
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.8251866698265076,
+              0,
+              0.08740665018558502
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "f21bc980b94575cae70449ea0fc28f96287b77e5"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:3032",
+      "name": "Rectangle 538",
+      "viewport": "mobile",
+      "bounds": {
+        "x": 292,
+        "y": 827,
+        "width": 76,
+        "height": 58
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.8733408451080322,
+              0,
+              0.06332958489656448
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "bd42a9d6fed2d7ef0acd102c1fc7b435c9a057dc"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:3033",
+      "name": "Rectangle 539",
+      "viewport": "mobile",
+      "bounds": {
+        "x": 353,
+        "y": 923,
+        "width": 88,
+        "height": 93
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.6306637525558472,
+              0,
+              0.18466810882091522
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "29d837e15ddb694e59342e5f1992dc5c98d2be9a"
+        }
+      ]
+    },
+    {
+      "nodeId": "201:2986",
+      "name": "Rectangle 543",
+      "viewport": "mobile",
+      "bounds": {
+        "x": 8,
+        "y": 1592,
+        "width": 171.5,
+        "height": 154
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0.8979591727256775,
+              0.051020409911870956
+            ]
+          ],
+          "imageHash": "2f99734b426f7da0b5ca4f4a3d5cc3fb5e506c6d"
+        }
+      ]
+    },
+    {
+      "nodeId": "201:2981",
+      "name": "Rectangle 543",
+      "viewport": "mobile",
+      "bounds": {
+        "x": 195.5,
+        "y": 1592,
+        "width": 171.5,
+        "height": 154
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0.8979591727256775,
+              0.051020409911870956
+            ]
+          ],
+          "imageHash": "acc7cd08feaf862d1e79b27fdfc37f60492c793e"
+        }
+      ]
+    },
+    {
+      "nodeId": "201:2996",
+      "name": "Rectangle 543",
+      "viewport": "mobile",
+      "bounds": {
+        "x": 8,
+        "y": 1822,
+        "width": 171.5,
+        "height": 154
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0.8979591727256775,
+              0.051020409911870956
+            ]
+          ],
+          "imageHash": "0a0b000a3f2ea4cef732169327f613a30f3ceeef"
+        }
+      ]
+    },
+    {
+      "nodeId": "201:2991",
+      "name": "Rectangle 543",
+      "viewport": "mobile",
+      "bounds": {
+        "x": 195.5,
+        "y": 1822,
+        "width": 171.5,
+        "height": 154
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0.8979591727256775,
+              0.051020409911870956
+            ]
+          ],
+          "imageHash": "e2c097d0fd189682f92e238eaba29677cd230b9c"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:3056",
+      "name": "Rectangle 545",
+      "viewport": "mobile",
+      "bounds": {
+        "x": 16,
+        "y": 2122,
+        "width": 343,
+        "height": 319.1805419921875
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.7162355780601501,
+              0,
+              0.14188222587108612
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "2f541a8b886a568473620dc0b0cfce6d35af5349"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:3062",
+      "name": "Rectangle 546",
+      "viewport": "mobile",
+      "bounds": {
+        "x": 0,
+        "y": 2876,
+        "width": 375,
+        "height": 664
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.37641018629074097,
+              0,
+              0.3117949068546295
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "8a41d5056753ce4d9e1ae1c3c7e2d150fc979a26"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:3082",
+      "name": "Rectangle 543",
+      "viewport": "mobile",
+      "bounds": {
+        "x": 36,
+        "y": 3931,
+        "width": 303,
+        "height": 422
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FIT",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.7180094718933105,
+              0,
+              0.14099526405334473
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "1657a1560e7c50f40523dd620f79153a057be865"
+        }
+      ]
+    },
+    {
+      "nodeId": "201:3031",
+      "name": "Rectangle 543",
+      "viewport": "mobile",
+      "bounds": {
+        "x": 8,
+        "y": 4628,
+        "width": 171.5,
+        "height": 154
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0.8979591727256775,
+              0.051020409911870956
+            ]
+          ],
+          "imageHash": "2f3fa8d33d56e5ba5e54482bd9357e1ee458cbd8"
+        }
+      ]
+    },
+    {
+      "nodeId": "201:3036",
+      "name": "Rectangle 543",
+      "viewport": "mobile",
+      "bounds": {
+        "x": 195.5,
+        "y": 4628,
+        "width": 171.5,
+        "height": 154
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0.8979591727256775,
+              0.051020409911870956
+            ]
+          ],
+          "imageHash": "0e23bde82bcc2b3f2763b70054bcaa8a57c03217"
+        }
+      ]
+    },
+    {
+      "nodeId": "201:3021",
+      "name": "Rectangle 543",
+      "viewport": "mobile",
+      "bounds": {
+        "x": 8,
+        "y": 4858,
+        "width": 171.5,
+        "height": 154
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0.8979591727256775,
+              0.051020409911870956
+            ]
+          ],
+          "imageHash": "956bfd4c368578bc920298ee42ed33b42c9e998d"
+        }
+      ]
+    },
+    {
+      "nodeId": "201:3026",
+      "name": "Rectangle 543",
+      "viewport": "mobile",
+      "bounds": {
+        "x": 195.5,
+        "y": 4858,
+        "width": 171.5,
+        "height": 154
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0.8979591727256775,
+              0.051020409911870956
+            ]
+          ],
+          "imageHash": "22aedbe9262bfacd6ab8ab04deeab44872dc004b"
+        }
+      ]
+    },
+    {
+      "nodeId": "201:3011",
+      "name": "Rectangle 543",
+      "viewport": "mobile",
+      "bounds": {
+        "x": 8,
+        "y": 5088,
+        "width": 171.5,
+        "height": 154
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0.8979591727256775,
+              0.051020409911870956
+            ]
+          ],
+          "imageHash": "9cd57c0989ad624f208f126045e169ea38e6978f"
+        }
+      ]
+    },
+    {
+      "nodeId": "201:3016",
+      "name": "Rectangle 543",
+      "viewport": "mobile",
+      "bounds": {
+        "x": 195.5,
+        "y": 5088,
+        "width": 171.5,
+        "height": 154
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0.8979591727256775,
+              0.051020409911870956
+            ]
+          ],
+          "imageHash": "9bd51e3f49323f17dc298e4cefb672b23a4fa98c"
+        }
+      ]
+    },
+    {
+      "nodeId": "201:3001",
+      "name": "Rectangle 543",
+      "viewport": "mobile",
+      "bounds": {
+        "x": 8,
+        "y": 5318,
+        "width": 171.5,
+        "height": 154
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0.8979591727256775,
+              0.051020409911870956
+            ]
+          ],
+          "imageHash": "a3a47f093921237a6134dc693f589a342b1f74d1"
+        }
+      ]
+    },
+    {
+      "nodeId": "201:3006",
+      "name": "Rectangle 543",
+      "viewport": "mobile",
+      "bounds": {
+        "x": 195.5,
+        "y": 5318,
+        "width": 171.5,
+        "height": 154
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0.8979591727256775,
+              0.051020409911870956
+            ]
+          ],
+          "imageHash": "3af656d94bffd263e489739db2efc3fa981651fd"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:3111",
+      "name": "Rectangle 549",
+      "viewport": "mobile",
+      "bounds": {
+        "x": 0,
+        "y": 6021,
+        "width": 375,
+        "height": 261
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.95716392993927,
+              0,
+              0.021418020129203796
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "648baf471383a571c14403f86d6a285045ba5c4c"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:3112",
+      "name": "Rectangle 550",
+      "viewport": "mobile",
+      "bounds": {
+        "x": 8,
+        "y": 6290,
+        "width": 175.5,
+        "height": 204
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "CROP",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0.4966571033000946,
+              0.28308477997779846
+            ]
+          ],
+          "imageHash": "6dbcb7d27c1e191b8d449f0d44e5bda683f45acf"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:3113",
+      "name": "Rectangle 551",
+      "viewport": "mobile",
+      "bounds": {
+        "x": 192,
+        "y": 6290,
+        "width": 175.5,
+        "height": 204
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.6044027805328369,
+              0,
+              0.2797253131866455
+            ],
+            [
+              0,
+              0.5220779180526733,
+              0
+            ]
+          ],
+          "imageHash": "85ed1ecef04d66dbb8f934158ca1edbb16ae6dc8"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:3114",
+      "name": "Screenshot 2022-09-06 at 20.04 3",
+      "viewport": "mobile",
+      "bounds": {
+        "x": 0,
+        "y": 6502,
+        "width": 375,
+        "height": 665
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.37593984603881836,
+              0,
+              0.3120300769805908
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "aab2701bf90c77713be47342ac7708d90bbc63dd"
+        }
+      ]
+    },
+    {
+      "nodeId": "201:3043",
+      "name": "Rectangle 554",
+      "viewport": "mobile",
+      "bounds": {
+        "x": 16,
+        "y": 7273,
+        "width": 343,
+        "height": 289
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.7888500094413757,
+              0,
+              0.10557500272989273
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "32add093e519a4bac0d1060d923c2187c9fb6e85"
+        }
+      ]
+    },
+    {
+      "nodeId": "201:3067",
+      "name": "Rectangle 554",
+      "viewport": "mobile",
+      "bounds": {
+        "x": 16,
+        "y": 7925,
+        "width": 343,
+        "height": 289
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.7910327315330505,
+              0,
+              0.10448364913463593
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "29d837e15ddb694e59342e5f1992dc5c98d2be9a"
+        }
+      ]
+    },
+    {
+      "nodeId": "201:3079",
+      "name": "Rectangle 554",
+      "viewport": "mobile",
+      "bounds": {
+        "x": 16,
+        "y": 8505,
+        "width": 343,
+        "height": 289
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.7910327315330505,
+              0,
+              0.10448364913463593
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "6390dba95ee95dabf250e9bee66a4edd11a1cbb1"
+        }
+      ]
+    },
+    {
+      "nodeId": "201:3055",
+      "name": "Rectangle 554",
+      "viewport": "mobile",
+      "bounds": {
+        "x": 16,
+        "y": 9085,
+        "width": 343,
+        "height": 289
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.7910327315330505,
+              0,
+              0.10448364913463593
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "3863d6930cbb8a4ebb5378a00892415084b7ca04"
+        }
+      ]
+    },
+    {
+      "nodeId": "123:3128",
+      "name": "Rectangle 552",
+      "viewport": "mobile",
+      "bounds": {
+        "x": 0,
+        "y": 9711,
+        "width": 375,
+        "height": 677
+      },
+      "paints": [
+        {
+          "type": "IMAGE",
+          "opacity": 1,
+          "scaleMode": "FILL",
+          "filters": {
+            "exposure": 0,
+            "contrast": 0,
+            "saturation": 0,
+            "temperature": 0,
+            "tint": 0,
+            "highlights": 0,
+            "shadows": 0
+          },
+          "imageTransform": [
+            [
+              0.36918219923973083,
+              0,
+              0.3154088854789734
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "imageHash": "bfe344aa782e0b0fb8d5b5e644a83d6f8bef0692"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Font files postponed by user; Georgia/Arial remain fallbacks.",
+    "Browser crop and video exposure require visual review at desktop/mobile endpoints.",
+    "No page export or screenshot is used as a website asset."
+  ],
+  "videos": [
+    {
+      "name": "hero",
+      "src": "/arusa/videos/hero.mp4",
+      "width": 1920,
+      "height": 1080,
+      "durationSeconds": 15.015,
+      "bytes": 6733261,
+      "sourceNodeIds": [
+        "188:2748",
+        "188:2749"
+      ],
+      "provenance": "User-supplied source video."
+    }
+  ]
+}

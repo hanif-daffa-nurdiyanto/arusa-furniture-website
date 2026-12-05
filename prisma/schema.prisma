@@ -1,0 +1,274 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../shared/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            String   @id
+  name          String
+  email         String   @unique
+  emailVerified Boolean  @default(false)
+  image         String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+  admin         AdminMembership?
+  revisions     ContentRevision[] @relation("RevisionAuthor")
+  mediaAssets   MediaAsset[] @relation("MediaAuthor")
+  releases      ContentRelease[] @relation("ReleaseAuthor")
+  auditEvents   AuditEvent[] @relation("AuditActor")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId])
+}
+
+model Account {
+  id                    String   @id
+  accountId             String
+  providerId            String
+  userId                String
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+  user                  User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@unique([providerId, accountId])
+  @@index([userId])
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  @@index([identifier])
+}
+
+model RateLimit {
+  id          String @id
+  key         String @unique
+  count       Int
+  lastRequest BigInt
+}
+
+model AdminMembership {
+  id           String   @id @default(uuid())
+  userId       String   @unique
+  bootstrapKey String?  @unique
+  role         String   @default("ADMIN")
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+enum ContentKind {
+  SITE
+  HOME
+  PRODUCT
+  LOOKBOOK
+  STORY
+}
+
+enum MediaKind {
+  IMAGE
+  VIDEO
+}
+
+enum StorageDriver {
+  LOCAL
+  S3
+}
+
+enum MediaStatus {
+  UPLOADING
+  READY
+  FAILED
+}
+
+enum AuditAction {
+  DOCUMENT_CREATED
+  DRAFT_SAVED
+  DOCUMENT_ARCHIVED
+  MEDIA_READY
+  MEDIA_ARCHIVED
+  SITE_PUBLISHED
+  SITE_ROLLED_BACK
+}
+
+model Site {
+  id                 String @id @default("arusa")
+  version            Int    @default(0)
+  publishedReleaseId String? @db.Uuid
+  publishedRelease   ContentRelease? @relation("PublishedRelease", fields: [id, publishedReleaseId], references: [siteId, id], onDelete: NoAction, onUpdate: NoAction)
+  releases           ContentRelease[] @relation("SiteReleases")
+}
+
+model ContentDocument {
+  // Server supplies the UUID explicitly because the draft FK also uses id.
+  id              String @id @db.Uuid
+  kind            ContentKind
+  slug            String @db.VarChar(120)
+  legacyKey       String? @unique
+  version         Int @default(0)
+  draftRevisionId String? @db.Uuid
+  archivedAt      DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  revisions       ContentRevision[] @relation("DocumentRevisions")
+  draftRevision   ContentRevision? @relation("DraftPointer", fields: [id, draftRevisionId], references: [documentId, id], onDelete: NoAction, onUpdate: NoAction)
+  auditEvents     AuditEvent[]
+  @@unique([kind, slug])
+}
+
+model ContentRevision {
+  id             String @id @default(uuid()) @db.Uuid
+  documentId     String @db.Uuid
+  revisionNumber Int
+  schemaVersion  Int @default(1)
+  payload        Json @db.JsonB
+  copyReviewed   Boolean @default(false)
+  createdById    String
+  createdAt      DateTime @default(now())
+  sealedAt       DateTime?
+  document       ContentDocument @relation("DocumentRevisions", fields: [documentId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  createdBy      User @relation("RevisionAuthor", fields: [createdById], references: [id], onDelete: Restrict)
+  draftFor       ContentDocument[] @relation("DraftPointer")
+  outgoing       RevisionReference[] @relation("ReferenceSource")
+  incoming       RevisionReference[] @relation("ReferenceTarget")
+  mediaUsages    RevisionMediaUsage[]
+  releaseEntries ReleaseRevision[]
+  siteRoots      ContentRelease[] @relation("SiteRoot")
+  homeRoots      ContentRelease[] @relation("HomeRoot")
+  @@unique([documentId, id])
+  @@unique([documentId, revisionNumber])
+  @@index([createdById])
+}
+
+model RevisionReference {
+  id               String @id @default(uuid()) @db.Uuid
+  sourceRevisionId String @db.Uuid
+  targetRevisionId String @db.Uuid
+  fieldPath        String @db.VarChar(240)
+  position         Int @default(0)
+  sourceRevision   ContentRevision @relation("ReferenceSource", fields: [sourceRevisionId], references: [id], onDelete: Restrict)
+  targetRevision   ContentRevision @relation("ReferenceTarget", fields: [targetRevisionId], references: [id], onDelete: Restrict)
+  @@unique([sourceRevisionId, fieldPath, position])
+  @@index([targetRevisionId])
+}
+
+model MediaAsset {
+  label        String @default("Untitled media") @db.VarChar(160)
+  id           String @id @default(uuid()) @db.Uuid
+  legacyKey    String? @unique
+  kind         MediaKind
+  driver       StorageDriver
+  status       MediaStatus @default(UPLOADING)
+  stagingKey   String? @unique
+  storageKey   String? @unique
+  sourcePath   String?
+  mimeType     String?
+  bytes        Int?
+  checksum     String? @db.VarChar(64)
+  width        Float?
+  height       Float?
+  durationMs   Int?
+  trustedSvg   Boolean @default(false)
+  archivedAt   DateTime?
+  createdById  String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  createdBy    User @relation("MediaAuthor", fields: [createdById], references: [id], onDelete: Restrict)
+  usages       RevisionMediaUsage[]
+  auditEvents  AuditEvent[]
+  @@index([status, createdAt])
+  @@index([createdById])
+}
+
+model RevisionMediaUsage {
+  id         String @id @default(uuid()) @db.Uuid
+  revisionId String @db.Uuid
+  mediaId    String @db.Uuid
+  fieldPath  String @db.VarChar(240)
+  position   Int @default(0)
+  revision   ContentRevision @relation(fields: [revisionId], references: [id], onDelete: Restrict)
+  media      MediaAsset @relation(fields: [mediaId], references: [id], onDelete: Restrict)
+  @@unique([revisionId, fieldPath, position])
+  @@index([mediaId])
+}
+
+model ContentRelease {
+  id                 String @id @default(uuid()) @db.Uuid
+  siteId             String @default("arusa")
+  version            Int
+  schemaVersion      Int @default(1)
+  siteRevisionId     String @db.Uuid
+  homeRevisionId     String @db.Uuid
+  snapshot           Json @db.JsonB
+  publicMediaIds     String[] @default([]) @db.Uuid
+  createdById        String
+  createdAt          DateTime @default(now())
+  sealedAt           DateTime?
+  site               Site @relation("SiteReleases", fields: [siteId], references: [id], onDelete: Restrict)
+  publishedBy        Site[] @relation("PublishedRelease")
+  siteRevision       ContentRevision @relation("SiteRoot", fields: [siteRevisionId], references: [id], onDelete: Restrict)
+  homeRevision       ContentRevision @relation("HomeRoot", fields: [homeRevisionId], references: [id], onDelete: Restrict)
+  createdBy          User @relation("ReleaseAuthor", fields: [createdById], references: [id], onDelete: Restrict)
+  revisions          ReleaseRevision[]
+  auditEvents        AuditEvent[]
+  @@unique([siteId, id])
+  @@unique([siteId, version])
+  @@index([createdById])
+}
+
+model ReleaseRevision {
+  id         String @id @default(uuid()) @db.Uuid
+  releaseId  String @db.Uuid
+  documentId String @db.Uuid
+  revisionId String @db.Uuid
+  release    ContentRelease @relation(fields: [releaseId], references: [id], onDelete: Restrict)
+  revision   ContentRevision @relation(fields: [documentId, revisionId], references: [documentId, id], onDelete: Restrict)
+  @@unique([releaseId, documentId])
+  @@index([documentId, revisionId])
+}
+
+model AuditEvent {
+  id         String @id @default(uuid()) @db.Uuid
+  actorId    String
+  action     AuditAction
+  documentId String? @db.Uuid
+  mediaId    String? @db.Uuid
+  releaseId  String? @db.Uuid
+  summary    String @db.VarChar(500)
+  createdAt  DateTime @default(now())
+  actor      User @relation("AuditActor", fields: [actorId], references: [id], onDelete: Restrict)
+  document   ContentDocument? @relation(fields: [documentId], references: [id], onDelete: Restrict)
+  media      MediaAsset? @relation(fields: [mediaId], references: [id], onDelete: Restrict)
+  release    ContentRelease? @relation(fields: [releaseId], references: [id], onDelete: Restrict)
+  @@index([actorId, createdAt])
+  @@index([documentId])
+  @@index([mediaId])
+  @@index([releaseId])
+}

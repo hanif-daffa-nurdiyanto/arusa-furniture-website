@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "../shared/design-system/arusa-theme.css";
+@import "../shared/design-system/cms-theme.css";
 
 :root {
   --background: #ffffff;

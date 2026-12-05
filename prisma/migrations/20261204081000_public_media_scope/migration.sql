@@ -1,0 +1,1 @@
+ALTER TABLE "ContentRelease" ADD COLUMN "publicMediaIds" UUID[] NOT NULL DEFAULT ARRAY[]::UUID[];
