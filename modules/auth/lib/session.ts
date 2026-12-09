@@ -7,11 +7,25 @@ import { getAuth } from "./auth";
 import { getDatabase } from "@/shared/lib/prisma";
 
 const getCmsSession = cache(async () => {
-  const session = await getAuth().api.getSession({ headers: await headers() });
+  const requestHeaders = await headers();
+
+  const session = await getAuth().api.getSession({
+    headers: requestHeaders,
+  });
+
   if (!session) return null;
-  const user = await getDatabase().user.findUnique({ where: { id: session.user.id }, select: { role: true, isActive: true } });
+
+  const user = await getDatabase().user.findUnique({
+    where: { id: session.user.id },
+    select: { role: true, isActive: true },
+  });
+
   if (!user?.isActive) return null;
-  return { ...session, user: { ...session.user, ...user } };
+
+  return {
+    ...session,
+    user: { ...session.user, ...user },
+  };
 });
 
 const getAdminSession = cache(async () => {
@@ -19,18 +33,26 @@ const getAdminSession = cache(async () => {
   return session?.user.role === "ADMIN" ? session : null;
 });
 
-// Call from every protected data operation, not only from a layout.
 const requireAdminSession = async () => {
   const session = await getCmsSession();
+
   if (!session) redirect("/cms/login");
   if (session.user.role !== "ADMIN") redirect("/cms");
+
   return session;
 };
 
 const requireCmsSession = async () => {
   const session = await getCmsSession();
+
   if (!session) redirect("/cms/login");
+
   return session;
 };
 
-export { getCmsSession, requireCmsSession, getAdminSession, requireAdminSession };
+export {
+  getCmsSession,
+  requireCmsSession,
+  getAdminSession,
+  requireAdminSession,
+};
