@@ -8,9 +8,9 @@ import { createDocumentSchema } from "@/modules/content";
 import { validateRelations } from "@/modules/content/server/relations";
 import { CmsError, requireCmsAdmin } from "./access";
 
-const saveSchema = z.strictObject({ expectedVersion: z.number().int().nonnegative(), copyReviewed: z.boolean(), payload: z.unknown() });
+const saveSchema = z.strictObject({ status: z.enum(["DRAFT", "PUBLISHED"]).optional(), expectedVersion: z.number().int().nonnegative(), copyReviewed: z.boolean(), payload: z.unknown() });
 const revisionInput = (payload: unknown) => JSON.parse(JSON.stringify(payload)) as Prisma.InputJsonValue;
-const writeDraft = async (tx: Prisma.TransactionClient, actorId: string, documentId: string, input: unknown) => {
+const writeDraft = async (tx: Prisma.TransactionClient, actorId: string, documentId: string, input: unknown, options: { slug?: string } = {}) => {
   const data = saveSchema.parse(input);
   await tx.$queryRaw`SELECT id FROM "ContentDocument" WHERE id=${documentId}::uuid FOR UPDATE`;
   const document = await tx.contentDocument.findUnique({ where: { id: documentId } });
@@ -21,7 +21,12 @@ const writeDraft = async (tx: Prisma.TransactionClient, actorId: string, documen
   if (valid.references.length > 0) await tx.revisionReference.createMany({ data: valid.references.map(({ revisionId, fieldPath, position }) => ({ sourceRevisionId: revision.id, targetRevisionId: revisionId, fieldPath, position })) });
   if (valid.media.length > 0) await tx.revisionMediaUsage.createMany({ data: valid.media.map(({ mediaId, fieldPath, position }) => ({ revisionId: revision.id, mediaId, fieldPath, position })) });
   await tx.contentRevision.update({ where: { id: revision.id }, data: { sealedAt: new Date() } });
-  const updated = await tx.contentDocument.updateMany({ where: { id: documentId, version: data.expectedVersion, archivedAt: null }, data: { draftRevisionId: revision.id, version: { increment: 1 } } });
+  const updated = await tx.contentDocument.updateMany({ where: { id: documentId, version: data.expectedVersion, archivedAt: null }, data: {
+    draftRevisionId: revision.id, version: { increment: 1 },
+    ...(options.slug !== undefined && { slug: options.slug }),
+    ...(data.status && { status: data.status }),
+    ...(data.status === "PUBLISHED" && { publishedRevisionId: revision.id }),
+  } });
   if (updated.count !== 1) throw new CmsError(409, "A newer version exists. Reload before saving.");
   await tx.auditEvent.create({ data: { actorId, action: "DRAFT_SAVED", documentId, summary: `Saved ${document.kind.toLowerCase()} revision ${revision.revisionNumber}.` } });
   return revision;
@@ -29,13 +34,12 @@ const writeDraft = async (tx: Prisma.TransactionClient, actorId: string, documen
 const listWorkspace = async (headers: Headers) => {
   await requireCmsAdmin(headers);
   const database = getDatabase();
-  const [documents, media, site, releases] = await Promise.all([
-    database.contentDocument.findMany({ where: { archivedAt: null }, orderBy: [{ kind: "asc" }, { slug: "asc" }], take: 300, select: { id: true, kind: true, slug: true, version: true, draftRevisionId: true, draftRevision: { select: { id: true, payload: true, copyReviewed: true, revisionNumber: true } } } }),
+  const [documents, media, site] = await Promise.all([
+    database.contentDocument.findMany({ where: { archivedAt: null }, orderBy: [{ kind: "asc" }, { slug: "asc" }], take: 300, select: { id: true, kind: true, slug: true, status: true, publishedRevisionId: true, version: true, draftRevisionId: true, draftRevision: { select: { id: true, payload: true, copyReviewed: true, revisionNumber: true } } } }),
     database.mediaAsset.findMany({ where: { archivedAt: null, status: "READY" }, orderBy: { createdAt: "desc" }, take: 500, select: { id: true, label: true, kind: true, mimeType: true, width: true, height: true } }),
-    database.site.findUniqueOrThrow({ where: { id: "arusa" } }),
-    database.contentRelease.findMany({ orderBy: { version: "desc" }, take: 20, select: { id: true, version: true, createdAt: true } }),
+    database.site.findUniqueOrThrow({ where: { id: "arusa" }, select: { id: true, version: true, publishedReleaseId: true, publicMediaIds: true, publishedAt: true } }),
   ]);
-  return { documents, media, site, releases, storage: { driver: storageDriver() } };
+  return { documents, media, site, storage: { driver: storageDriver() } };
 };
 const createDocument = async (headers: Headers, input: unknown) => {
   const admin = await requireCmsAdmin(headers, true); const data = createDocumentSchema.parse(input);
@@ -47,23 +51,17 @@ const createDocument = async (headers: Headers, input: unknown) => {
 };
 const saveDocument = async (headers: Headers, id: string, input: unknown) => {
   const admin = await requireCmsAdmin(headers, true); z.uuid().parse(id);
-  return getDatabase().$transaction((tx) => writeDraft(tx, admin.id, id, input), { timeout: 30000 });
-};
-const archiveDocument = async (headers: Headers, id: string, input: unknown) => {
-  const admin = await requireCmsAdmin(headers, true); z.uuid().parse(id);
-  const { expectedVersion } = z.strictObject({ expectedVersion: z.number().int().nonnegative() }).parse(input);
+  const { updateLandingPublication } = await import("./direct-publication");
   return getDatabase().$transaction(async (tx) => {
-    await tx.$queryRaw`SELECT id FROM "ContentDocument" WHERE id=${id}::uuid FOR UPDATE`;
-    const usedDraft = await tx.revisionReference.findFirst({ where: { targetRevision: { documentId: id }, sourceRevision: { draftFor: { some: { archivedAt: null } } } } });
-    const usedRelease = await tx.releaseRevision.findFirst({ where: { documentId: id, release: { publishedBy: { some: { id: "arusa" } } } } });
-    if (usedDraft || usedRelease) throw new CmsError(409, "This document is used by an active draft or the published site. Remove those references first.");
-    const document = await tx.contentDocument.findUnique({ where: { id } });
-    if (!document || ["HOME", "SITE"].includes(document.kind)) throw new CmsError(409, "Site and home documents cannot be archived.");
-    const result = await tx.contentDocument.updateMany({ where: { id, version: expectedVersion, archivedAt: null }, data: { archivedAt: new Date(), version: { increment: 1 } } });
-    if (result.count !== 1) throw new CmsError(409, "Document changed. Reload and try again.");
-    await tx.auditEvent.create({ data: { actorId: admin.id, action: "DOCUMENT_ARCHIVED", documentId: id, summary: "Archived document." } });
-    return { archived: true };
-  });
+    await tx.$queryRaw`SELECT id FROM "Site" WHERE id='arusa' FOR UPDATE`;
+    const data = saveSchema.parse(input);
+    const target = await tx.contentDocument.findUniqueOrThrow({ where: { id } });
+    if (target.kind === "PRODUCT") throw new CmsError(409, "Kelola harga dan cover melalui editor Produk.");
+    if (target.kind === "SITE" && admin.role !== "ADMIN") throw new CmsError(403, "Akses Admin diperlukan.");
+    const revision = await writeDraft(tx, admin.id, id, { ...data, status: data.status ?? "DRAFT" });
+    if (data.status === "PUBLISHED") await updateLandingPublication(tx);
+    return revision;
+  }, { timeout: 60000 });
 };
 
-export { listWorkspace, createDocument, saveDocument, archiveDocument, writeDraft, revisionInput };
+export { listWorkspace, createDocument, saveDocument, writeDraft, revisionInput };

@@ -6,7 +6,6 @@ const cmsSections = [
   { id: "lookbooks", label: "Lookbook", title: "Ruang & inspirasi", description: "Rangkai product menjadi koleksi yang bercerita.", icon: "lookbooks", kind: "LOOKBOOK" },
   { id: "media", label: "Media", title: "Pustaka media", description: "Satu tempat untuk gambar dan video yang membentuk identitas Arusa.", icon: "media" },
   { id: "site", label: "Pengaturan website", title: "Pengaturan website", description: "Pilih bagian yang ingin diubah: nama brand, logo, menu, footer, atau SEO.", icon: "site", kind: "SITE" },
-  { id: "publish", label: "Preview & publish", title: "Siap untuk dibagikan?", description: "Periksa draft tersimpan sebelum menerbitkan satu versi website.", icon: "publish" },
 ] as const;
 type CmsSection = (typeof cmsSections)[number]["id"];
 const sectionHref = (section: CmsSection) => section === "overview" ? "/admin" : `/admin/${section}`;

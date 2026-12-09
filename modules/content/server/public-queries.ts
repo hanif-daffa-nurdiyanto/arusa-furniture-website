@@ -6,7 +6,7 @@ import { PublicContentError } from "./public-content-error";
 
 const collectionSchema = z.enum(["products", "stories"]);
 type PublicCollection = z.infer<typeof collectionSchema>;
-const cursorSchema = z.strictObject({ v: z.literal(1), releaseId: z.uuid(), collection: collectionSchema, slug: z.string().min(1).max(120).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/), id: z.uuid() });
+const cursorSchema = z.strictObject({ v: z.literal(1), releaseId: z.uuid(), collection: collectionSchema, slug: z.string().min(1).max(160).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/), id: z.uuid() });
 type Cursor = z.infer<typeof cursorSchema>;
 type PageQuery = { limit: number; cursor?: Cursor };
 const invalidQuery = () => new PublicContentError("INVALID_CONTENT_QUERY");
@@ -45,7 +45,7 @@ const readPublicCollection = async (collection: string, params: URLSearchParams)
   return parsed.data === "products" ? paginatePublishedItems(content.products, content.release, "products", query) : paginatePublishedItems(content.stories, content.release, "stories", query);
 };
 const readPublicItem = async (collection: string, slug: string) => {
-  if (!["products", "stories", "lookbooks"].includes(collection) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slug.length > 120) throw new PublicContentError("CONTENT_NOT_FOUND");
+  if (!["products", "stories", "lookbooks"].includes(collection) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slug.length > 160) throw new PublicContentError("CONTENT_NOT_FOUND");
   const content = await readPublishedContent();
   const items = collection === "products" ? content.products : collection === "stories" ? content.stories : content.lookbooks;
   const item = items.find((candidate) => candidate.slug === slug);

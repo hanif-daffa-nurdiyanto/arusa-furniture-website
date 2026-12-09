@@ -21,11 +21,11 @@ const syncPrimaryAdmin = async () => {
       const passwordChanged = !credential?.password || !(await verifyPassword({ hash: credential.password, password: config.ADMIN_PASSWORD }));
       const identityChanged = primary?.user.email !== config.ADMIN_EMAIL;
       if (!primary) {
-        await tx.user.create({ data: { id: userId, email: config.ADMIN_EMAIL, name: config.ADMIN_NAME, emailVerified: true } });
+        await tx.user.create({ data: { id: userId, email: config.ADMIN_EMAIL, name: config.ADMIN_NAME, emailVerified: true, role: "ADMIN", isActive: true } });
         await tx.adminMembership.create({ data: { userId, bootstrapKey: "primary", role: "ADMIN", active: true } });
       } else {
         if (!primary.active || primary.role !== "ADMIN") throw new Error("Primary membership is disabled; refusing to reactivate it implicitly.");
-        await tx.user.update({ where: { id: userId }, data: { email: config.ADMIN_EMAIL, name: config.ADMIN_NAME } });
+        await tx.user.update({ where: { id: userId }, data: { email: config.ADMIN_EMAIL, name: config.ADMIN_NAME, role: "ADMIN", isActive: true } });
       }
       if (passwordChanged) {
         const password = await hashPassword(config.ADMIN_PASSWORD);

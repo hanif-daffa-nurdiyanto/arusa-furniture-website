@@ -5,8 +5,8 @@ import { getDatabase } from "@/shared/server/database";
 const getAdmin = async (requestHeaders: Headers) => {
   const session = await getAuth().api.getSession({ headers: requestHeaders });
   if (!session) return null;
-  const membership = await getDatabase().adminMembership.findUnique({ where: { userId: session.user.id } });
-  if (!membership?.active || membership.role !== "ADMIN") return null;
+  const user = await getDatabase().user.findUnique({ where: { id: session.user.id }, select: { role: true, isActive: true } });
+  if (!user?.isActive || user.role !== "ADMIN") return null;
   return { id: session.user.id, email: session.user.email, name: session.user.name };
 };
 

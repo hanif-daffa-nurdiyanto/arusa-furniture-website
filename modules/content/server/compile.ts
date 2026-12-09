@@ -6,10 +6,18 @@ import { CmsError } from "@/shared/server/cms-error";
 import { mediaExists } from "@/modules/media/server/storage";
 
 type Snapshot = { schemaVersion: 1; site: Record<string, unknown>; home: { sections: Array<{ id: string; type: string; data: Record<string, unknown> }> }; products: Array<Record<string, unknown>>; lookbooks: Array<Record<string, unknown>>; stories: Array<Record<string, unknown>> };
-const compileContent = async (tx: Prisma.TransactionClient, siteRevisionId: string, homeRevisionId: string, reviewed: boolean) => {
+const compileContent = async (tx: Prisma.TransactionClient, siteRevisionId: string, homeRevisionId: string, reviewed: boolean, published = false) => {
   type Entry = { id: string; documentId: string; kind: ContentKind; slug: string; payload: unknown };
+  const aliases = new Map<string, string>();
   const entries = new Map<string, Entry>(); const documents = new Map<string, string>();
   const load = async (id: string, expected?: ContentKind) => {
+    const requestedId = id;
+    if (published) {
+      const source = await tx.contentRevision.findUnique({ where: { id }, select: { document: { select: { publishedRevisionId: true } } } });
+      if (!source?.document.publishedRevisionId) throw new CmsError(422, "Publish the selected content before using it on the landing page.");
+      id = source.document.publishedRevisionId;
+      aliases.set(requestedId, id);
+    }
     if (entries.has(id)) { if (expected && entries.get(id)!.kind !== expected) throw new CmsError(422, "Root revision kinds do not match."); return; }
     if (entries.size >= 300) throw new CmsError(422, "Content graph is too large.");
     const revision = await tx.contentRevision.findUnique({ where: { id } });
@@ -39,6 +47,7 @@ const compileContent = async (tx: Prisma.TransactionClient, siteRevisionId: stri
     return payload;
   };
   const markVisible = (id: string) => {
+    id = aliases.get(id) ?? id;
     if (visible.has(id)) return;
     visible.add(id); const entry = entries.get(id)!; const relations = extractRelations(activePayload(entry));
     relations.media.forEach((usage) => publicMediaIds.add(usage.mediaId));

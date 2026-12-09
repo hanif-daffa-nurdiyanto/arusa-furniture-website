@@ -1,6 +1,6 @@
 {
   "name": "arusa",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -21,7 +21,10 @@
     "storage:check": "node --conditions=react-server --import tsx scripts/check-object-storage.ts",
     "media:migrate:s3": "node --conditions=react-server --import tsx scripts/migrate-local-media-to-s3.ts",
     "media:verify:s3": "node --conditions=react-server --import tsx scripts/migrate-local-media-to-s3.ts --verify-only",
-    "test:media:migration": "node --conditions=react-server --import tsx scripts/check-migrated-media.ts"
+    "test:media:migration": "node --conditions=react-server --import tsx scripts/check-migrated-media.ts",
+    "cms:import": "node --conditions=react-server --import tsx scripts/migrate-cms-to-boilerplate.ts",
+    "test:cms:publication": "node --conditions=react-server --import tsx scripts/check-cms-publication.ts",
+    "cms:seed:complete": "node --conditions=react-server --import tsx scripts/seed-cms-complete.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "3.1184.0",
@@ -39,7 +42,14 @@
     "react-dom": "19.3.1",
     "server-only": "0.0.1",
     "sharp": "0.35.6",
-    "zod": "4.6.7"
+    "zod": "4.6.7",
+    "@tanstack/react-query": "^5.108.4",
+    "@tiptap/core": "^3.35.1",
+    "@tiptap/pm": "^3.35.1",
+    "@tiptap/react": "^3.35.1",
+    "@tiptap/starter-kit": "^3.35.1",
+    "dotenv": "^18.0.10",
+    "lucide-react": "1.77.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

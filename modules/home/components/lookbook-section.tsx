@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { MotionCard } from "./landing-motion";
 import { ContentImage } from "@/shared/ui/content-image";
 import type { ProductCardData } from "@/modules/catalog";
@@ -24,7 +25,7 @@ const LookbookSection = ({ section, book, products, brand }: SectionProps<"lookb
             <ContentImage image={book.image} sizes="(min-width: 768px) 40vw, 90vw" className="object-contain md:object-cover" />
           </div>
           <div className="mt-2.5 flex justify-between gap-4">
-            <a href={`#${section.id}:products`} className={whiteLink}>See lookbook</a>
+            <Link href={`/lookbooks/${book.slug}`} className={whiteLink}>See lookbook</Link>
             <ContentAction action={section.data.cta} brand={brand} plain className={whiteLink} />
           </div>
         </div>

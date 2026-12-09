@@ -1,0 +1,5 @@
+class RequestError extends Error {
+  constructor(message: string, public status = 400, public fields: Record<string, string> = {}) { super(message); }
+}
+
+export { RequestError };

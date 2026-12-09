@@ -10,8 +10,13 @@ type ReleaseDatabase = Pick<Prisma.TransactionClient, "site" | "contentRelease">
 const readPublishedContent = async (database?: ReleaseDatabase): Promise<SiteContentDto> => {
   try {
     const reader = database ?? getDatabase();
-    const site = await reader.site.findUnique({ where: { id: "arusa" }, select: { publishedReleaseId: true } });
+    const site = await reader.site.findUnique({ where: { id: "arusa" }, select: { id: true, version: true, publishedReleaseId: true, publicSnapshot: true, publishedAt: true } });
     if (!site) throw new PublicContentError("CONTENT_UNAVAILABLE");
+    if (site.publicSnapshot && site.publishedAt) {
+      const parsed = publicSnapshotSchema.safeParse(site.publicSnapshot);
+      if (!parsed.success) throw new PublicContentError("CONTENT_UNAVAILABLE");
+      return { ...parsed.data, release: { id: `00000000-0000-4000-8000-${String(site.version).padStart(12, "0")}`, version: site.version, publishedAt: site.publishedAt.toISOString() } };
+    }
     if (!site.publishedReleaseId) throw new PublicContentError("CONTENT_NOT_PUBLISHED");
     const release = await reader.contentRelease.findUnique({ where: { id: site.publishedReleaseId }, select: { id: true, siteId: true, version: true, schemaVersion: true, snapshot: true, sealedAt: true } });
     if (!release?.sealedAt || release.siteId !== "arusa" || release.schemaVersion !== 1) throw new PublicContentError("CONTENT_UNAVAILABLE");

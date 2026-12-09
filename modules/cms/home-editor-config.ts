@@ -2,7 +2,7 @@ const homeSectionInfo: Record<string, { label: string; description: string }> = 
   hero: { label: "Hero", description: "Bagian pembuka: judul besar, video latar, dan tombol utama." },
   intro: { label: "Tentang Arusa", description: "Perkenalan brand dengan teks dan enam gambar collage." },
   "featured-products": { label: "Product pilihan", description: "Pilih product yang ingin ditampilkan dan tentukan urutannya." },
-  "product-highlight": { label: "Sorotan product", description: "Satu product unggulan dengan cerita dan gambar besar." },
+  "product-highlight": { label: "Sorotan product", description: "Satu product unggulan dengan cerita. Gambar mengikuti cover dari galeri product." },
   lifestyle: { label: "Inspirasi ruang", description: "Gambar suasana dengan dua product yang ditampilkan di atasnya pada desktop." },
   lookbook: { label: "Lookbook", description: "Pilih lookbook yang sudah disimpan. Gambar, deskripsi, dan product mengikuti lookbook tersebut." },
   details: { label: "Detail desain", description: "Judul, cerita singkat, dan susunan foto detail furniture." },

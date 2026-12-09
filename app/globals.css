@@ -1,6 +1,10 @@
 @import "tailwindcss";
 @import "../shared/design-system/arusa-theme.css";
 @import "../shared/design-system/cms-theme.css";
+@import "../shared/design-system/cms.css";
+@import "../shared/design-system/public.css";
+@import "../shared/rich-text/rich-text.css";
+@import "../shared/ui/media/image-skeleton.css";
 
 :root {
   --background: #ffffff;
@@ -10,6 +14,15 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-input: var(--input);
+  --color-destructive: var(--destructive);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }

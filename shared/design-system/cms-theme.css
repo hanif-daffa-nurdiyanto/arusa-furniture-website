@@ -1,12 +1,12 @@
-/* Intrio ref/ palette, scoped to the CMS surfaces. Public Arusa tokens remain separate. */
+/* Arusa identity shared by the CMS editors. */
 @theme {
-  --color-cms-paper: #f0ebe5;
-  --color-cms-surface: #f7f5f3;
-  --color-cms-soft: #f6f3ef;
-  --color-cms-ink: #34241c;
-  --color-cms-muted: #75685e;
-  --color-cms-accent: #805231;
-  --color-cms-line: #e0d8cf;
+  --color-cms-paper: var(--color-arusa-linen);
+  --color-cms-surface: var(--color-arusa-white);
+  --color-cms-soft: #eeece5;
+  --color-cms-ink: var(--color-arusa-stormy);
+  --color-cms-muted: #6f706f;
+  --color-cms-accent: var(--color-arusa-stormy);
+  --color-cms-line: var(--color-arusa-oyster);
 }
 
 @layer components {
@@ -14,9 +14,9 @@
   .cms-panel { border: 1px solid var(--color-cms-line); border-radius: 0.75rem; background: white; }
   .cms-input { width: 100%; min-width: 0; border: 1px solid var(--color-cms-line); border-radius: 0.5rem; background: white; padding: 0.7rem 0.9rem; font-size: 0.875rem; }
   .cms-button, .cms-button-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; border: 1px solid transparent; border-radius: 0.5rem; padding: 0.65rem 1.15rem; font-size: 0.8125rem; font-weight: 500; }
-  .cms-button { background: var(--color-cms-accent); color: white; }
+  .cms-admin :where(.cms-button) { background: var(--color-cms-accent); color: white; }
   .cms-button-secondary { border-color: var(--color-cms-line); background: white; color: var(--color-cms-ink); }
-  .cms-button:hover:enabled { background: #684127; }
+  .cms-admin :where(.cms-button):hover:enabled { background: #454647; }
   .cms-button-secondary:hover:enabled { background: var(--color-cms-soft); }
   .cms-admin button, .cms-admin summary { cursor: pointer; }
   .cms-admin button:disabled { cursor: not-allowed; opacity: 0.45; }

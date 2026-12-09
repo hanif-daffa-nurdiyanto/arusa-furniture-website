@@ -3,7 +3,7 @@ import { actionSchema, cropSchema, headingSchema, priceSchema, sitePayloadSchema
 
 // Public shapes explicitly select fields. They never spread a stored snapshot into a response.
 const id = z.uuid();
-const slug = z.string().min(1).max(120).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+const slug = z.string().min(1).max(160).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const text = z.string().max(2000);
 const title = z.string().min(1).max(160);
 const imageDtoSchema = z.object({ src: z.string().regex(/^\/api\/media\/[0-9a-f-]{36}$/i), width: z.number().positive(), height: z.number().positive(), alt: z.string().max(500), decorative: z.boolean(), crop: cropSchema.optional() }).refine((image) => image.decorative ? image.alt === "" : image.alt.trim().length > 0);

@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 const contentKindSchema = z.enum(["SITE", "HOME", "PRODUCT", "LOOKBOOK", "STORY"]);
-const slugSchema = z.string().min(1).max(120).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+const slugSchema = z.string().min(1).max(160).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const textSchema = z.string().trim().min(1).max(2000);
 const titleSchema = z.string().trim().min(1).max(160);
 const referenceSchema = z.strictObject({ documentId: z.uuid(), revisionId: z.uuid() });

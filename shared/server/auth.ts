@@ -14,7 +14,7 @@ const createAuth = () => {
     secret: config.BETTER_AUTH_SECRET,
     trustedOrigins: [new URL(config.BETTER_AUTH_URL).origin],
     database: prismaAdapter(database, { provider: "postgresql" }),
-    emailAndPassword: { enabled: true, disableSignUp: true, minPasswordLength: 16, maxPasswordLength: 128 },
+    emailAndPassword: { enabled: true, disableSignUp: true, minPasswordLength: 8, maxPasswordLength: 128 },
     session: { expiresIn: 60 * 60 * 8, updateAge: 60 * 15, cookieCache: { enabled: false } },
     advanced: { cookiePrefix: "arusa-admin" },
     rateLimit: { enabled: true, storage: "database", window: 60, max: 30, customRules: { "/sign-in/email": { window: 60, max: 5 } } },
@@ -22,8 +22,8 @@ const createAuth = () => {
       session: {
         create: {
           before: async (session) => {
-            const membership = await database.adminMembership.findUnique({ where: { userId: session.userId } });
-            if (!membership?.active || membership.role !== "ADMIN") throw new APIError("FORBIDDEN", { message: "Admin access unavailable." });
+            const user = await database.user.findUnique({ where: { id: session.userId }, select: { isActive: true } });
+            if (!user?.isActive) throw new APIError("FORBIDDEN", { message: "CMS access unavailable." });
           },
         },
       },

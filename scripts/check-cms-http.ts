@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import { randomUUID } from "node:crypto";
 import { loadEnvConfig } from "@next/env";
 import { getServerConfig, getPrimaryAdminConfig } from "../shared/server/env";
 import { getDatabase } from "../shared/server/database";
@@ -14,7 +13,7 @@ const check = async () => {
   try {
     phase = "anonymous guards";
     assert.equal((await call("/api/admin/cms")).status, 401);
-    assert.equal((await call("/api/admin/cms/preview", "POST", {})).status, 401);
+    assert.equal((await call("/api/admin/cms/preview", "POST", {})).status, 404);
     phase = "sign in";
     const signedIn = await call("/api/auth/sign-in/email", "POST", { email: admin.ADMIN_EMAIL, password: admin.ADMIN_PASSWORD });
     assert.equal(signedIn.status, 200);
@@ -24,7 +23,10 @@ const check = async () => {
     const workspace = await workspaceResponse.json(); assert.equal(workspaceResponse.headers.get("cache-control"), "no-store");
     assert.equal(workspace.storage.driver, process.env.CMS_STORAGE_DRIVER ?? "LOCAL");
     assert.ok(workspace.documents.length >= 21); assert.ok(workspace.media.length >= 39); assert.ok(!JSON.stringify(workspace.media).includes("storageKey"));
-    const image = workspace.media.find((item: { mimeType: string }) => item.mimeType === "image/png");
+    const publicIds = workspace.site.publicMediaIds ?? [];
+    const release = workspace.site.publishedReleaseId && await database.contentRelease.findUnique({ where: { id: workspace.site.publishedReleaseId } });
+    const image = workspace.media.find((item: { id: string; mimeType: string }) => item.mimeType === "image/png" && !publicIds.includes(item.id) && !release?.publicMediaIds.includes(item.id));
+    assert.ok(image, "A private PNG fixture is required");
     phase = "private media";
     assert.equal((await call(`/api/media/${image.id}`, "GET", undefined, false)).status, 401);
     const privateMedia = await call(`/api/media/${image.id}`); assert.equal(privateMedia.status, 200); assert.equal(privateMedia.headers.get("content-type"), "image/png");
@@ -44,24 +46,20 @@ const check = async () => {
     assert.equal(await database.mediaAsset.count(), mediaCount);
     phase = "save validation";
     const product = workspace.documents.find((doc: { kind: string }) => doc.kind === "PRODUCT");
+    const editable = workspace.documents.find((doc: { kind: string }) => doc.kind === "LOOKBOOK");
     const revisions = await database.contentRevision.count();
-    assert.equal((await call(`/api/admin/cms/documents/${product.id}`, "DELETE", { expectedVersion: product.version })).status, 409);
-    assert.equal((await call(`/api/admin/cms/media/${image.id}`, "DELETE")).status, 409);
-    assert.equal((await call(`/api/admin/cms/documents/${product.id}`, "PUT", { expectedVersion: product.version + 99, copyReviewed: false, payload: product.draftRevision.payload })).status, 409);
-    assert.equal((await call(`/api/admin/cms/documents/${product.id}`, "PUT", { expectedVersion: product.version, copyReviewed: false, payload: { schemaVersion: 17 } })).status, 422);
+    assert.equal((await call(`/api/admin/cms/documents/${product.id}`, "DELETE", { expectedVersion: product.version })).status, 405);
+    assert.equal((await call(`/api/admin/cms/media/${image.id}`, "DELETE")).status, 404);
+    assert.equal((await call(`/api/admin/cms/documents/${editable.id}`, "PUT", { expectedVersion: editable.version + 99, copyReviewed: false, payload: editable.draftRevision.payload })).status, 409);
+    assert.equal((await call(`/api/admin/cms/documents/${editable.id}`, "PUT", { expectedVersion: editable.version, copyReviewed: false, payload: { schemaVersion: 17 } })).status, 422);
     assert.equal(await database.contentRevision.count(), revisions);
-    const selection = { siteRevisionId: workspace.documents.find((doc: { kind: string }) => doc.kind === "SITE").draftRevisionId, homeRevisionId: workspace.documents.find((doc: { kind: string }) => doc.kind === "HOME").draftRevisionId, expectedSiteVersion: workspace.site.version };
-    phase = "preview";
-    const preview = await call("/api/admin/cms/preview", "POST", selection); assert.equal(preview.status, 200);
-    const result = await preview.json(); assert.equal(result.preview.home.sections.length, 9); assert.equal(result.preview.products.length, 14); assert.ok(!JSON.stringify(result.preview).includes("storageKey"));
-    phase = "unreviewed publish guard";
-    assert.equal((await call("/api/admin/cms/publish", "POST", selection)).status, 422);
-    assert.equal((await call("/api/admin/cms/rollback", "POST", { releaseId: randomUUID(), expectedSiteVersion: workspace.site.version })).status, 404);
+    phase = "removed release endpoints";
+    for (const endpoint of ["preview", "publish", "rollback"]) assert.equal((await call(`/api/admin/cms/${endpoint}`, "POST", {})).status, 404);
     const site = await database.site.findUniqueOrThrow({ where: { id: "arusa" } });
     assert.equal(site.version, workspace.site.version); assert.equal(site.publishedReleaseId, workspace.site.publishedReleaseId);
     phase = "dashboard";
-    const page = await call("/admin"); const html = await page.text(); assert.equal(page.status, 200); assert.ok(html.includes("Ruang untuk cerita yang baik.")); assert.ok(!html.includes(admin.ADMIN_PASSWORD));
-    console.log("CMS HTTP checks passed: admin/origin guards, private/range media, upload rejection, stale/invalid saves, real fixture preview, review-gated publish and dashboard. No content edits or publication performed.");
+    const page = await call("/admin"); assert.equal(page.status, 307); assert.equal(page.headers.get("location"), "/cms");
+    console.log("CMS HTTP checks passed: access/origin guards, media, stale saves, removed release endpoints and CMS redirect.");
   } finally {
     if (cookie) await call("/api/auth/sign-out", "POST", {});
     await database.rateLimit.deleteMany({ where: { key: { contains: ip } } });

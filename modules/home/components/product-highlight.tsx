@@ -14,7 +14,7 @@ const ProductHighlight = ({ section, product, description }: SectionProps<"produ
       </div>
     </div>
     <div className="relative order-first mx-4 mt-4 aspect-720/670 md:order-last md:m-0 md:aspect-auto md:min-h-167.5">
-      <ContentImage image={section.data.image} sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+      <ContentImage image={product.image} sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
     </div>
   </section>
 );

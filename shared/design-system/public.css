@@ -1,0 +1,53 @@
+/* Editorial Arusa surfaces. These rules do not apply to the landing or CMS. */
+.public-theme {
+  --background: var(--color-arusa-white);
+  --surface: var(--color-arusa-white);
+  --accent: var(--color-arusa-linen);
+  --secondary: var(--color-arusa-linen);
+  font-family: var(--font-arusa-body);
+}
+
+@layer components {
+  .public-panel { border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+  .public-card { overflow: hidden; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+  .arusa-page-header { margin-bottom: 3.5rem; }
+  .arusa-page-eyebrow { margin-bottom: 1.5rem; font-size: 0.75rem; letter-spacing: .12em; text-transform: uppercase; }
+  .arusa-page-title { max-width: 62rem; font-family: var(--font-arusa-display); font-size: clamp(3.5rem, 7vw, 6rem); line-height: .95; letter-spacing: -.05em; font-weight: 400; }
+  .arusa-page-description { margin-top: 1.5rem; max-width: 36rem; font-size: .9375rem; line-height: 1.8; color: var(--muted); }
+}
+
+.public-theme .cms-button {
+  min-height: 44px;
+  height: auto;
+  padding: 12px 24px;
+  border-radius: var(--radius-arusa-button);
+  font-family: var(--font-arusa-body);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.public-theme .cms-button-icon { width: 44px; min-width: 44px; padding: 0; }
+.public-theme :where(input:not([type="file"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea) {
+  height: auto;
+  min-height: 44px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 12px 0;
+  box-shadow: none;
+}
+.public-theme :where(input, textarea, select):focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; box-shadow: none; }
+.public-theme :where(input[type="checkbox"], input[type="radio"]) { width: 16px; height: 16px; flex-shrink: 0; box-shadow: none; accent-color: var(--primary); }
+.public-theme :where(select) { padding-right: 40px; }
+.public-theme input.catalog-search-input { height: 52px; padding: 12px 44px; border: 1px solid var(--border); border-radius: 0; background: transparent; }
+.catalog-search-input::-webkit-search-cancel-button { display: none; }
+.public-theme .rich-text { max-width: 46rem; font-size: 1rem; line-height: 1.9; }
+.public-theme .rich-text :where(h2, h3) { font-family: var(--font-arusa-display); font-weight: 400; }
+.public-theme .rich-text h2 { margin-top: 3rem; font-size: 2.5rem; line-height: 1.1; }
+.public-theme .rich-text img { border-radius: 0; }
+
+.public-theme .arusa-page-title { font-weight: 400; letter-spacing: -.05em; }
+
+.public-theme .arusa-product-title { font-family: var(--font-arusa-body); font-size: .75rem; line-height: 1.6; letter-spacing: .08em; text-transform: uppercase; }
+.public-theme footer h2 { font-family: var(--font-arusa-body); }

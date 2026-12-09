@@ -1,13 +1,16 @@
 import "server-only";
-import { getAdmin } from "@/modules/admin/server";
+import { getAuth } from "@/shared/server/auth";
+import { getDatabase } from "@/shared/server/database";
 import { getServerConfig } from "@/shared/server/env";
 import { ZodError } from "zod";
 
 import { CmsError } from "@/shared/server/cms-error";
 
 const requireCmsAdmin = async (headers: Headers, mutation = false) => {
-  const admin = await getAdmin(headers);
-  if (!admin) throw new CmsError(401, "Admin access required.");
+  const session = await getAuth().api.getSession({ headers });
+  const user = session && await getDatabase().user.findUnique({ where: { id: session.user.id }, select: { id: true, name: true, email: true, isActive: true, role: true } });
+  if (!user?.isActive) throw new CmsError(401, "CMS access required.");
+  const admin = user;
   if (mutation && headers.get("origin") !== new URL(getServerConfig().BETTER_AUTH_URL).origin) throw new CmsError(403, "Request origin is not allowed.");
   return admin;
 };

@@ -6,13 +6,13 @@ import { getObjectStorage } from "./storage-config";
 import { CmsError } from "@/shared/server/cms-error";
 
 const storageDriver = () => {
-  const driver = process.env.CMS_STORAGE_DRIVER ?? "LOCAL";
+  const driver = (process.env.CMS_STORAGE_DRIVER ?? "LOCAL").trim().toUpperCase();
   if (!["LOCAL", "S3"].includes(driver) || (process.env.NODE_ENV === "production" && driver === "LOCAL")) throw new CmsError(503, "Media storage is not configured.");
   return driver as "LOCAL" | "S3";
 };
 const localPath = (key: string) => {
   if (!/^media\/[a-f0-9-]+\.[a-z0-9]+$/.test(key)) throw new CmsError(422, "Invalid storage key.");
-  return resolve(process.env.CMS_STORAGE_DIR ?? ".data/cms", key);
+  return resolve(process.env.CMS_STORAGE_LOCAL_PATH ?? process.env.CMS_STORAGE_DIR ?? ".data/cms", key);
 };
 const putMediaBytes = async (driver: "LOCAL" | "S3", key: string, data: Buffer, mime: string) => {
   localPath(key); // Same immutable key format for both drivers.
@@ -35,7 +35,7 @@ const readMediaBytes = async (driver: "LOCAL" | "S3", key: string) => {
     catch (error) {
       // Verified migration copies use the same immutable key. Production clones
       // have no development disk; preserve existing IDs/release URLs via S3.
-      if ((error as NodeJS.ErrnoException).code !== "ENOENT" || process.env.CMS_STORAGE_DRIVER !== "S3") throw error;
+      if ((error as NodeJS.ErrnoException).code !== "ENOENT" || process.env.CMS_STORAGE_DRIVER?.trim().toUpperCase() !== "S3") throw error;
     }
   }
   const { client, bucket } = getObjectStorage();
@@ -48,7 +48,7 @@ const mediaExists = async (driver: "LOCAL" | "S3", key: string, bytes: number) =
     localPath(key);
     if (driver === "LOCAL") {
       try { return (await stat(localPath(key))).size === bytes; }
-      catch (error) { if ((error as NodeJS.ErrnoException).code !== "ENOENT" || process.env.CMS_STORAGE_DRIVER !== "S3") throw error; }
+      catch (error) { if ((error as NodeJS.ErrnoException).code !== "ENOENT" || process.env.CMS_STORAGE_DRIVER?.trim().toUpperCase() !== "S3") throw error; }
     }
     const { client, bucket } = getObjectStorage();
     const size = (await client.send(new HeadObjectCommand({ Bucket: bucket, Key: key }))).ContentLength;

@@ -52,7 +52,7 @@ const serveMedia = async (request: Request, id: string) => {
   if (!asset || asset.status !== "READY" || !asset.storageKey || !asset.mimeType) return new Response(null, { status: 404 });
   const site = await database.site.findUnique({ where: { id: "arusa" } });
   const release = site?.publishedReleaseId ? await database.contentRelease.findUnique({ where: { id: site.publishedReleaseId }, select: { publicMediaIds: true } }) : null;
-  if (!release?.publicMediaIds.includes(id)) await requireCmsAdmin(request.headers);
+  if (!(site?.publicSnapshot ? site.publicMediaIds.includes(id) : release?.publicMediaIds.includes(id))) await requireCmsAdmin(request.headers);
   const bytes = await readMediaBytes(asset.driver, asset.storageKey);
   const headers = new Headers({ "Content-Type": asset.mimeType, "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "Accept-Ranges": "bytes" });
   const range = request.headers.get("range"); let start = 0; let end = bytes.length - 1;
@@ -67,16 +67,5 @@ const serveMedia = async (request: Request, id: string) => {
   headers.set("Content-Length", String(end - start + 1));
   return new Response(new Uint8Array(bytes.subarray(start, end + 1)), { status: range ? 206 : 200, headers });
 };
-const archiveMedia = async (headers: Headers, id: string) => {
-  const admin = await requireCmsAdmin(headers, true); z.uuid().parse(id);
-  return getDatabase().$transaction(async (tx) => {
-    await tx.$queryRaw`SELECT id FROM "MediaAsset" WHERE id=${id}::uuid FOR UPDATE`;
-    const used = await tx.revisionMediaUsage.findFirst({ where: { mediaId: id } });
-    if (used) throw new CmsError(409, "Media is retained by a saved revision and cannot be archived while that revision is retained.");
-    await tx.mediaAsset.update({ where: { id }, data: { archivedAt: new Date() } });
-    await tx.auditEvent.create({ data: { actorId: admin.id, action: "MEDIA_ARCHIVED", mediaId: id, summary: "Archived unused media." } });
-    return { archived: true };
-  });
-};
 
-export { storeMedia, uploadMedia, serveMedia, archiveMedia };
+export { storeMedia, uploadMedia, serveMedia };

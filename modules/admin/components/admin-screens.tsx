@@ -7,7 +7,6 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { getAdmin } from "../server/admin-access";
 import { AdminLoginForm } from "./admin-login-form";
-import { AdminLogoutButton } from "./admin-logout-button";
 
 const AdminLoginScreen = async () => {
   const admin = await getAdmin(await headers());
@@ -23,7 +22,7 @@ const AdminLoginScreen = async () => {
 const AdminDashboardScreen = async ({ section = "overview" }: { section?: CmsSection }) => {
   const admin = await getAdmin(await headers());
   if (!admin) redirect("/admin/login");
-  return <CmsWorkspace key={section} section={section} adminName={admin.name} accountActions={<AdminLogoutButton />} />;
+  return <CmsWorkspace key={section} section={section} />;
 };
 
 export { AdminLoginScreen, AdminDashboardScreen };
