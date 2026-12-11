@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ContentImage } from "@/shared/ui/content-image";
 import type { ProductCardData } from "@/modules/catalog";
 import type { SectionProps } from "../types";
@@ -14,6 +15,7 @@ const ProductHighlight = ({ section, product, description }: SectionProps<"produ
       </div>
     </div>
     <div className="relative order-first mx-4 mt-4 aspect-720/670 md:order-last md:m-0 md:aspect-auto md:min-h-167.5">
+      <Link href={product.href ?? "/products"} aria-label={product.name} className="absolute inset-0 z-10" />
       <ContentImage image={product.image} sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
     </div>
   </section>

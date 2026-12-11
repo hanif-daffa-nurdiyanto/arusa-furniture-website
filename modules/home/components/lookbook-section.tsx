@@ -15,13 +15,14 @@ const LookbookSection = ({ section, book, products, brand }: SectionProps<"lookb
     <div className="grid border-b border-arusa-oyster/40 md:min-h-192.25 md:grid-cols-[62px_minmax(0,756fr)_minmax(0,622fr)]">
       <div aria-hidden="true" className="hidden items-center justify-center border-r border-arusa-oyster/40 text-arusa-label uppercase [writing-mode:vertical-rl] md:flex">Lookbook</div>
       <div className="flex flex-col items-center justify-between gap-12 px-4 py-12 text-center md:border-r md:border-arusa-oyster/40 md:px-12 md:pb-42.5">
-        <ArusaHeading id="lookbook:title">{book.title}</ArusaHeading>
+        <ArusaHeading id="lookbook:title"><Link href={`/lookbooks/${book.slug}`}>{book.title}</Link></ArusaHeading>
         <ArusaParagraph className="max-w-103.5">{book.description}</ArusaParagraph>
       </div>
       <div className="min-w-0">
         <div className="flex justify-between border-b border-arusa-oyster/40 px-5 py-2 text-arusa-label uppercase"><span>Item</span><span>Description</span></div>
         <div className="p-4 md:p-10">
           <div className="relative mx-auto h-105.5 max-w-135.5 overflow-hidden bg-[#f6f6f4]">
+            <Link href={`/lookbooks/${book.slug}`} aria-label={book.title} className="absolute inset-0 z-10" />
             <ContentImage image={book.image} sizes="(min-width: 768px) 40vw, 90vw" className="object-contain md:object-cover" />
           </div>
           <div className="mt-2.5 flex justify-between gap-4">

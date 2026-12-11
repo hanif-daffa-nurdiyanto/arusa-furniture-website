@@ -23,7 +23,7 @@ const HomeSettingsEditor = ({ payload, workspace, onChange }: { payload: Json; w
     if (!section) return;
     onChange({ ...value, sections: value.sections.map((item) => item.id === section.id ? { ...item, data: { ...item.data, [field]: next } } : item) });
   };
-  const fields = Object.entries(section?.data ?? {}).filter(([key]) => !(section?.type === "product-highlight" && key === "image")) as Array<[string, Json]>;
+  const fields = Object.entries(section?.data ?? {}).filter(([key]) => !["productRefs", "productRef", "storyRefs", "featuredStoryRef", "lookbookRef"].includes(key) && !(section?.type === "product-highlight" && key === "image")) as Array<[string, Json]>;
   const textKeys = ["heading", "title", "description", "eyebrow", "label", "placeholder", "buttonLabel", "mode", "cta"];
   const text = fields.filter(([key]) => textKeys.includes(key));
   const media = fields.filter(([key]) => !textKeys.includes(key));
